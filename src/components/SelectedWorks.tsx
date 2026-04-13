@@ -26,73 +26,91 @@ const projects = [
     title: "ECLIPSE APP",
     service: "Digital Product",
     year: "2023",
-    image: "https://images.unsplash.com/photo-1614036634955-ae5e90f619b5?q=80&w=2664&auto=format&fit=crop"
+    image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=2500&auto=format&fit=crop"
   }
 ];
 
 export default function SelectedWorks() {
   return (
-    <section id="work" className="w-full bg-[#050505] py-32 px-6 md:px-12 border-t border-white/10">
-      <div className="max-w-[1400px] mx-auto">
+    <section id="work" className="w-full bg-[#050505]">
 
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row justify-between items-end mb-24 md:mb-32">
-          <h2 className="text-[12vw] md:text-7xl lg:text-[100px] font-medium leading-[0.9] tracking-tight uppercase text-end md:text-start">
-            <span className="text-[#444]">SELECTED</span><br />
-            WORKS.
-          </h2>
-          <p className="mt-8 md:mt-0 max-w-sm text-[#888] text-sm md:text-base leading-relaxed hidden md:block">
-            A curated selection of our most impactful digital experiences and brand narratives.
-          </p>
-        </div>
+        {/* Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 border-t border-white/10 divide-y divide-x-0 md:divide-x md:divide-y-0 divide-white/10">
+          {/* Row 1 */}
+          {[0, 1].map((i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 60 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
+              className="group flex flex-col"
+            >
+              {/* Typography Block */}
+              <div className="px-6 pt-6 pb-4">
+                <h3 className="text-xl md:text-2xl font-medium tracking-tight uppercase text-white/90 group-hover:text-white transition-colors duration-300 mb-1">
+                  {projects[i].title}
+                </h3>
+                <span className="text-brand-neon font-mono text-xs tracking-widest uppercase">{projects[i].service}</span>
+              </div>
 
-        {/* Asymmetric Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-x-24 lg:gap-x-40">
-          {projects.map((project, i) => {
-            // Apply the massive offset to the right column (even indexes in standard mapping, but here index is 0,1,2,3. So index 1 and 3 are right column)
-            const isRightColumn = i % 2 !== 0;
-
-            return (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 100 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }}
-                className={`group flex flex-col w-full ${isRightColumn ? 'md:mt-32 lg:mt-64' : 'md:mb-32 lg:mb-64'}`}
-              >
-                {/* Image Container with Hover Zoom */}
-                <div className="relative w-full aspect-[4/3] xl:aspect-video object-cover rounded overflow-hidden bg-[#111] mb-8">
+              {/* Image Container */}
+              <div className="px-6 pb-6">
+                <div className="relative w-full aspect-[4/3] overflow-hidden rounded bg-[#111]">
                   <div className="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors duration-700 z-10"></div>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={project.image}
-                    alt={project.title}
+                    src={projects[i].image}
+                    alt={projects[i].title}
                     className="w-full h-full object-cover object-center grayscale group-hover:grayscale-0 scale-105 group-hover:scale-100 transition-all duration-[1.5s] ease-[cubic-bezier(0.16,1,0.3,1)] saturate-50 group-hover:saturate-100"
                   />
-
-                  {/* Floating Action Button */}
-                  <div className="absolute top-6 right-6 z-20 w-12 h-12 rounded-full bg-brand-neon text-black flex items-center justify-center opacity-0 -translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 ease-out shadow-[0_0_30px_rgba(168,255,54,0.4)]">
+                  <div className="absolute top-4 right-4 z-20 w-12 h-12 rounded-full bg-brand-neon text-black flex items-center justify-center opacity-0 -translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 ease-out shadow-[0_0_30px_rgba(168,255,54,0.4)]">
                     <ArrowUpRight className="w-5 h-5" />
                   </div>
                 </div>
+              </div>
+            </motion.div>
+          ))}
 
-                {/* Typography Block */}
-                <div className="flex flex-col border-b border-white/10 pb-6 w-full">
-                  <div className="flex justify-between items-center mb-3">
-                    <span className="text-brand-neon font-mono text-xs tracking-widest uppercase">{project.service}</span>
-                    <span className="text-[#666] font-mono text-xs tracking-widest">{project.year}</span>
+          {/* Row 2 — full-width divider */}
+          <div className="col-span-1 md:col-span-2 border-t border-white/10" />
+
+          {[2, 3].map((i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 60 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
+              className="group flex flex-col"
+            >
+              {/* Typography Block */}
+              <div className="px-6 pt-6 pb-4">
+                <h3 className="text-xl md:text-2xl font-medium tracking-tight uppercase text-white/90 group-hover:text-white transition-colors duration-300 mb-1">
+                  {projects[i].title}
+                </h3>
+                <span className="text-brand-neon font-mono text-xs tracking-widest uppercase">{projects[i].service}</span>
+              </div>
+
+              {/* Image Container */}
+              <div className="px-6 pb-6">
+                <div className="relative w-full aspect-[4/3] overflow-hidden rounded bg-[#111]">
+                  <div className="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors duration-700 z-10"></div>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={projects[i].image}
+                    alt={projects[i].title}
+                    className="w-full h-full object-cover object-center grayscale group-hover:grayscale-0 scale-105 group-hover:scale-100 transition-all duration-[1.5s] ease-[cubic-bezier(0.16,1,0.3,1)] saturate-50 group-hover:saturate-100"
+                  />
+                  <div className="absolute top-4 right-4 z-20 w-12 h-12 rounded-full bg-brand-neon text-black flex items-center justify-center opacity-0 -translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 ease-out shadow-[0_0_30px_rgba(168,255,54,0.4)]">
+                    <ArrowUpRight className="w-5 h-5" />
                   </div>
-                  <h3 className="text-3xl md:text-[40px] font-medium tracking-tight uppercase group-hover:text-white text-white/90 transition-colors duration-300">
-                    {project.title}
-                  </h3>
                 </div>
-              </motion.div>
-            );
-          })}
+              </div>
+            </motion.div>
+          ))}
         </div>
 
-      </div>
     </section>
   );
 }

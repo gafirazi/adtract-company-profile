@@ -14,7 +14,7 @@ export default function Home() {
       <Navbar />
 
       {/* Hero Section */}
-      <section id="home" className="relative h-[100dvh] w-full flex flex-col border-b border-[#222] bg-[#050505]">
+      <section id="home" className="relative h-[100dvh] w-full flex flex-col border-b border-white/10 bg-[#050505]">
 
         {/* Top Content Area */}
         <div className="w-full flex-1 flex flex-col md:flex-row z-10 pt-[80px] border-b border-white/10 min-h-0 overflow-hidden">
@@ -127,7 +127,7 @@ export default function Home() {
         <div className="w-full flex flex-col md:flex-row">
 
           {/* Left Column (30% Sticky Header) */}
-          <div className="w-full md:w-[35%] lg:w-[30%] px-6 md:px-12 py-10 md:py-16 border-b md:border-b-0 md:border-r border-white/10 relative">
+          <div className="w-full md:w-[35%] lg:w-[30%] px-6 md:px-12 py-10 md:py-16 border-b md:border-r border-white/10 relative">
             <motion.div
               initial={{ opacity: 0, x: -50 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -198,8 +198,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Marquee Banner */}
-      <div className="py-12 border-y border-white/10 bg-black">
+{/* Marquee Banner */}
+      <div className="py-6 border-b border-white/10 bg-black">
         <Marquee text="Featured Works" inverted={false} />
       </div>
 
