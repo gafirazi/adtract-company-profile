@@ -34,12 +34,12 @@ export default function SelectedWorks() {
   return (
     <section id="work" className="w-full bg-[#050505] py-32 px-6 md:px-12 border-t border-white/10">
       <div className="max-w-[1400px] mx-auto">
-        
+
         {/* Section Header */}
         <div className="flex flex-col md:flex-row justify-between items-end mb-24 md:mb-32">
-          <h2 className="text-[12vw] md:text-7xl lg:text-[100px] font-medium leading-[0.9] tracking-tight uppercase">
-            SELECTED<br/>
-            <span className="text-[#444]">WORKS.</span>
+          <h2 className="text-[12vw] md:text-7xl lg:text-[100px] font-medium leading-[0.9] tracking-tight uppercase text-end md:text-start">
+            <span className="text-[#444]">SELECTED</span><br />
+            WORKS.
           </h2>
           <p className="mt-8 md:mt-0 max-w-sm text-[#888] text-sm md:text-base leading-relaxed hidden md:block">
             A curated selection of our most impactful digital experiences and brand narratives.
@@ -51,10 +51,10 @@ export default function SelectedWorks() {
           {projects.map((project, i) => {
             // Apply the massive offset to the right column (even indexes in standard mapping, but here index is 0,1,2,3. So index 1 and 3 are right column)
             const isRightColumn = i % 2 !== 0;
-            
+
             return (
-              <motion.div 
-                key={i} 
+              <motion.div
+                key={i}
                 initial={{ opacity: 0, y: 100 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-100px" }}
@@ -65,12 +65,12 @@ export default function SelectedWorks() {
                 <div className="relative w-full aspect-[4/3] xl:aspect-video object-cover rounded overflow-hidden bg-[#111] mb-8">
                   <div className="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors duration-700 z-10"></div>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img 
+                  <img
                     src={project.image}
                     alt={project.title}
                     className="w-full h-full object-cover object-center grayscale group-hover:grayscale-0 scale-105 group-hover:scale-100 transition-all duration-[1.5s] ease-[cubic-bezier(0.16,1,0.3,1)] saturate-50 group-hover:saturate-100"
                   />
-                  
+
                   {/* Floating Action Button */}
                   <div className="absolute top-6 right-6 z-20 w-12 h-12 rounded-full bg-brand-neon text-black flex items-center justify-center opacity-0 -translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 ease-out shadow-[0_0_30px_rgba(168,255,54,0.4)]">
                     <ArrowUpRight className="w-5 h-5" />
@@ -91,7 +91,7 @@ export default function SelectedWorks() {
             );
           })}
         </div>
-        
+
       </div>
     </section>
   );

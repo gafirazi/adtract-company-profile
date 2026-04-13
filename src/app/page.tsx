@@ -12,7 +12,7 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-brand-dark text-white selection:bg-brand-neon selection:text-black overflow-x-clip font-sans">
       <Navbar />
-      
+
       {/* Hero Section */}
       <section id="home" className="relative h-[100dvh] w-full flex flex-col border-b border-[#222] bg-[#050505]">
 
@@ -20,7 +20,7 @@ export default function Home() {
         <div className="w-full flex-1 flex flex-col md:flex-row z-10 pt-[80px] border-b border-white/10 min-h-0 overflow-hidden">
 
           {/* Left Text Container */}
-          <div className="w-full md:w-[45%] flex flex-col justify-center px-6 md:px-12 pb-8 md:pb-12">
+          <div className="w-full md:w-[45%] flex flex-col justify-center px-6 md:px-12 py-8 md:pb-12">
             <motion.div
               initial={{ opacity: 0, y: 50 }}
               animate={{ opacity: 1, y: 0 }}
@@ -36,13 +36,13 @@ export default function Home() {
           </div>
 
           {/* Right Side - Solid Green Panel */}
-          <div className="w-full md:w-[55%] bg-brand-neon hidden md:flex items-center justify-center h-full">
-            
+          <div className="relative w-full md:w-[55%] bg-brand-neon flex flex-1 md:flex-none items-center justify-center overflow-hidden border-t md:border-t-0 border-white/10">
+
             {/* Subtle Accents */}
             <div className="absolute inset-0 opacity-[0.15] bg-[radial-gradient(circle_at_center,#000_2px,transparent_2px)] [background-size:28px_28px] mix-blend-multiply"></div>
-            
+
             {/* Massive Brand Logo Accent */}
-            <div className="absolute -right-[15vw] -bottom-[15vw] w-[50vw] h-[50vw] pointer-events-none select-none mix-blend-multiply opacity-20">
+            <div className="absolute -right-[20vw] -bottom-[20vw] md:-right-[15vw] md:-bottom-[15vw] w-[80vw] h-[80vw] md:w-[50vw] md:h-[50vw] pointer-events-none select-none mix-blend-multiply opacity-20">
               <div className="w-full h-full grid grid-cols-2 gap-4 md:gap-8 animate-[spin_120s_linear_infinite]">
                 <div className="bg-[#050505] rounded-tl-full rounded-tr-[5vw] rounded-bl-[5vw] rounded-br-[5vw]"></div>
                 <div className="bg-[#050505] rounded-tr-full rounded-tl-[5vw] rounded-br-[5vw] rounded-bl-[5vw]"></div>
@@ -137,8 +137,8 @@ export default function Home() {
             >
               <div className="w-2 h-2 bg-brand-neon rounded-full mb-6 relative"></div>
               <h2 className="text-[11vw] md:text-5xl lg:text-[64px] font-medium leading-[1.05] tracking-tight text-white">
-                OUR<br />
-                <span className="text-[#555]">SERVICES.</span>
+                <span className="text-[#555]">OUR</span><br />
+                SERVICES.
               </h2>
               <p className="mt-8 text-[#777] text-sm leading-relaxed max-w-[200px] hidden md:block">
                 Strategy-led solutions transforming your core ideas into digital reality.
@@ -220,13 +220,8 @@ export default function Home() {
       </section>
 
       {/* Bottom Footer */}
-      <footer className="py-8 px-6 md:px-12 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-brand-muted text-sm font-medium">
+      <footer className="py-8 px-6 md:px-12 border-t border-white/10 flex justify-center items-center text-brand-muted text-sm font-medium">
         <p>© 2026 Adtract Agency. All rights reserved.</p>
-        <div className="flex gap-8">
-          <Link href="#" className="hover:text-brand-neon transition-colors">Instagram</Link>
-          <Link href="#" className="hover:text-brand-neon transition-colors">Twitter</Link>
-          <Link href="#" className="hover:text-brand-neon transition-colors">LinkedIn</Link>
-        </div>
       </footer>
     </main>
   );
