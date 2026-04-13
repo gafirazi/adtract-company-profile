@@ -10,11 +10,11 @@ import Link from "next/link";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-brand-dark text-white selection:bg-brand-neon selection:text-black overflow-hidden font-sans">
+    <main className="min-h-screen bg-brand-dark text-white selection:bg-brand-neon selection:text-black overflow-x-clip font-sans">
       <Navbar />
-
+      
       {/* Hero Section */}
-      <section className="relative h-[100dvh] w-full flex flex-col border-b border-[#222] bg-[#050505]">
+      <section id="home" className="relative h-[100dvh] w-full flex flex-col border-b border-[#222] bg-[#050505]">
 
         {/* Top Content Area */}
         <div className="w-full flex-1 flex flex-col md:flex-row z-10 pt-[80px] border-b border-white/10 min-h-0 overflow-hidden">
@@ -36,7 +36,7 @@ export default function Home() {
           </div>
 
           {/* Right Side - Solid Green Panel */}
-          <div className="w-full md:w-[55%] bg-brand-neon hidden md:flex items-center justify-center relative overflow-hidden h-full">
+          <div className="w-full md:w-[55%] bg-brand-neon hidden md:flex items-center justify-center h-full">
             
             {/* Subtle Accents */}
             <div className="absolute inset-0 opacity-[0.15] bg-[radial-gradient(circle_at_center,#000_2px,transparent_2px)] [background-size:28px_28px] mix-blend-multiply"></div>

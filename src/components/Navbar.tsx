@@ -27,10 +27,35 @@ export default function Navbar() {
     return () => clearInterval(interval);
   }, []);
 
+  const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    e.preventDefault();
+    const targetId = id.replace("#", "");
+    const element = document.getElementById(targetId);
+    if (element) {
+      const offset = 80; // Navbar height
+      const bodyRect = document.body.getBoundingClientRect().top;
+      const elementRect = element.getBoundingClientRect().top;
+      const elementPosition = elementRect - bodyRect;
+      const offsetPosition = elementPosition - offset;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: "smooth",
+      });
+
+      // Update URL without jumping
+      window.history.pushState(null, "", id);
+    }
+  };
+
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between bg-[#0a0a0a] border-b border-[#222] px-6 h-20">
       {/* Left Logo */}
-      <Link href="/" className="flex items-center gap-3">
+      <a
+        href="#home"
+        onClick={(e) => scrollToSection(e, "#home")}
+        className="flex items-center gap-3"
+      >
         <div className="grid grid-cols-2 gap-1 w-6 h-6">
           <div className="bg-brand-neon rounded-tl-full rounded-tr-sm rounded-bl-sm rounded-br-sm"></div>
           <div className="bg-white rounded-tr-full rounded-tl-sm rounded-br-sm rounded-bl-sm"></div>
@@ -40,25 +65,24 @@ export default function Navbar() {
         <span className="text-xl font-bold tracking-tight text-white leading-none">
           adtract
         </span>
-      </Link>
+      </a>
 
       {/* Middle Links */}
       <div className="hidden lg:flex items-center text-[#999] text-sm font-medium">
         {[
-          { name: "Home", href: "/" },
-          { name: "About", href: "#about" },
-          { name: "Work", href: "#work" },
+          { name: "Home", href: "#home" },
           { name: "Services", href: "#services" },
-          { name: "AI Labs", href: "#labs" },
-          { name: "Contact", href: "#contact" }
+          { name: "Work", href: "#work" },
+          { name: "Contact", href: "#contact" },
         ].map((link, index, array) => (
           <span key={link.name}>
-            <Link
+            <a
               href={link.href}
+              onClick={(e) => scrollToSection(e, link.href)}
               className="inline-block transition-all duration-300 hover:text-brand-neon hover:-translate-y-0.5"
             >
               {link.name}
-            </Link>
+            </a>
             {index < array.length - 1 && <span className="mr-1">, </span>}
           </span>
         ))}
