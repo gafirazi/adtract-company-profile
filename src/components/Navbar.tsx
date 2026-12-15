@@ -56,12 +56,8 @@ export default function Navbar() {
         onClick={(e) => scrollToSection(e, "#home")}
         className="flex items-center gap-3"
       >
-        <div className="grid grid-cols-2 gap-1 w-6 h-6">
-          <div className="bg-brand-neon rounded-tl-full rounded-tr-sm rounded-bl-sm rounded-br-sm"></div>
-          <div className="bg-white rounded-tr-full rounded-tl-sm rounded-br-sm rounded-bl-sm"></div>
-          <div className="bg-brand-neon rounded-bl-full rounded-tl-sm rounded-br-sm rounded-tr-sm"></div>
-          <div className="bg-white rounded-br-full rounded-tr-sm rounded-bl-sm rounded-tl-sm"></div>
-        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/images/adtract-logo-mark-green.png" alt="" className="w-7 h-7" />
         <span className="text-xl font-bold tracking-tight text-white leading-none">
           adtract
         </span>
