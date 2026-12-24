@@ -1,0 +1,134 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { ArrowRight } from "lucide-react";
+import { copy, type Lang } from "@/content/site";
+
+/**
+ * Hero with two curved walls of sample website pages. The walls drift upward on their own
+ * (a vertical marquee), and spread apart and fade as the page is scrolled.
+ * Plain CSS 3D, native scroll, no scroll hijacking. Motion is off for "reduce motion".
+ */
+
+const IMAGES = Array.from({ length: 12 }, (_, i) => `/images/wall/site-${String(i + 1).padStart(2, "0")}.jpg`);
+
+// Each column is a drum: 32 tiles on a ring around a horizontal axis, and the drum is placed
+// around the viewer (rotateY). Three layers per side, each at a different angle and depth.
+const TILES = 60;
+// rk: radius factor (smaller = closer to the viewer = on top of the stack), br: brightness of the layer
+const LEFT = [
+  { a: -54, dir: "a", dur: 170, off: 0, rk: 1.1, br: 0.5, wf: 0.48, side: "l" },
+  { a: -66, dir: "b", dur: 150, off: 5, rk: 1.0, br: 0.75, wf: 0.5, side: "l" },
+  { a: -79, dir: "a", dur: 190, off: 10, rk: 0.9, br: 1, wf: 0.54, side: "l" },
+];
+const RIGHT = [
+  { a: 54, dir: "b", dur: 180, off: 7, rk: 1.1, br: 0.5, wf: 0.48, side: "r" },
+  { a: 66, dir: "a", dur: 160, off: 2, rk: 1.0, br: 0.75, wf: 0.5, side: "r" },
+  { a: 79, dir: "b", dur: 200, off: 12, rk: 0.9, br: 1, wf: 0.54, side: "r" },
+];
+
+function Column({ a, dir, dur, off, rk, br, wf, side }: { a: number; dir: string; dur: number; off: number; rk: number; br: number; wf: number; side: string }) {
+  return (
+    <div
+      aria-hidden
+      className={`wall-col wall-${side}`}
+      style={{ ["--a" as string]: `${a}deg`, ["--rk" as string]: rk, ["--br" as string]: br, ["--wf" as string]: wf }}
+    >
+      <div className={`wall-drum ${dir === "a" ? "drum-a" : "drum-b"}`} style={{ animationDuration: `${dur * 1.9}s` }}>
+        {Array.from({ length: TILES }, (_, i) => (
+          <div
+            key={i}
+            className="wall-tile"
+            style={{ ["--i" as string]: i, backgroundImage: `url(${IMAGES[((i % 12) + off) % IMAGES.length]})` }}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default function HeroWall({
+  lang,
+  contact,
+  onPlans,
+}: {
+  lang: Lang;
+  contact: string;
+  onPlans: (e: React.MouseEvent<HTMLAnchorElement>) => void;
+}) {
+  const t = copy[lang].hero;
+  const root = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const p = Math.min(1, Math.max(0, window.scrollY / (el.offsetHeight * 0.85)));
+      el.style.setProperty("--p", p.toFixed(3));
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  return (
+    <section
+      id="home"
+      ref={root}
+      className="hero-wall relative w-full min-h-[100dvh] overflow-hidden border-b border-line bg-bg flex items-center justify-center"
+    >
+      <div className="wall-scene absolute inset-0 pointer-events-none select-none max-md:opacity-80">
+        <div className="wall-world">
+          {LEFT.map((c) => (
+            <Column key={c.a} {...c} />
+          ))}
+          {RIGHT.map((c) => (
+            <Column key={c.a} {...c} />
+          ))}
+        </div>
+      </div>
+      <div className="wall-blend absolute inset-0 pointer-events-none" />
+
+      <div className="relative z-10 flex flex-col items-center text-center px-6 pt-24 pb-16 md:max-w-[46vw]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/images/adtract-logo-mark-brand.png" alt="" className="w-16 h-16 md:w-20 md:h-20" />
+        <p className="mt-6 inline-flex items-center gap-2 bg-fg/10 px-4 py-1.5 text-sm text-fg-2">
+          <span className="w-2 h-2 rounded-full bg-brand-3" aria-hidden />
+          {t.badgeTop}: {t.badgeBig}
+        </p>
+        <h1 className="mt-6 text-[11vw] md:text-[3.9vw] leading-[1.02] tracking-tight font-medium">
+          {t.h1[0]} {t.h1[1]}
+          <br />
+          <span className="hl-swipe">{t.h1[2]}</span>
+        </h1>
+        <p className="mt-6 max-w-md text-fg-2 text-base md:text-lg leading-snug">{t.sub}</p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <a
+            href="#plans"
+            onClick={onPlans}
+            className="inline-flex items-center gap-2 bg-brand-neon text-black font-medium px-6 py-3 hover:bg-brand-hover transition-colors"
+          >
+            {t.ctaPrimary}
+            <ArrowRight className="w-4 h-4" />
+          </a>
+          <a
+            href={contact}
+            className="inline-flex items-center gap-2 border border-line-2 text-fg font-medium px-6 py-3 hover:border-accent hover:text-accent transition-colors"
+          >
+            {t.ctaSecondary}
+          </a>
+        </div>
+        <p className="mt-5 text-sm text-fg-2">{t.badgeBottom}</p>
+      </div>
+    </section>
+  );
+}

@@ -32,10 +32,11 @@ const projects = [
 
 export default function SelectedWorks() {
   return (
-    <section id="work" className="w-full bg-[#050505]">
+    <section id="work" className="w-full bg-bg">
+      <div className="mx-auto w-full max-w-[1360px] px-4 md:px-6 pb-16">
 
         {/* Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 border-t border-white/10 divide-y divide-x-0 md:divide-x md:divide-y-0 divide-white/10">
+        <div className="grid grid-cols-1 md:grid-cols-2 border-t border-line divide-y divide-x-0 md:divide-x md:divide-y-0 divide-line">
           {/* Row 1 */}
           {[0, 1].map((i) => (
             <motion.div
@@ -48,15 +49,15 @@ export default function SelectedWorks() {
             >
               {/* Typography Block */}
               <div className="px-6 pt-6 pb-4">
-                <h3 className="text-xl md:text-2xl font-medium tracking-tight uppercase text-white/90 group-hover:text-white transition-colors duration-300 mb-1">
+                <h3 className="text-xl md:text-2xl font-medium tracking-tight uppercase text-fg/90 group-hover:text-fg transition-colors duration-300 mb-1">
                   {projects[i].title}
                 </h3>
-                <span className="text-brand-neon font-mono text-xs tracking-widest uppercase">{projects[i].service}</span>
+                <span className="text-accent font-mono text-xs tracking-widest uppercase">{projects[i].service}</span>
               </div>
 
               {/* Image Container */}
               <div className="px-6 pb-6">
-                <div className="relative w-full aspect-[4/3] overflow-hidden rounded bg-[#111]">
+                <div className="relative w-full aspect-[4/3] overflow-hidden rounded bg-surface">
                   <div className="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors duration-700 z-10"></div>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -73,7 +74,7 @@ export default function SelectedWorks() {
           ))}
 
           {/* Row 2 — full-width divider */}
-          <div className="col-span-1 md:col-span-2 border-t border-white/10" />
+          <div className="col-span-1 md:col-span-2 border-t border-line" />
 
           {[2, 3].map((i) => (
             <motion.div
@@ -86,15 +87,15 @@ export default function SelectedWorks() {
             >
               {/* Typography Block */}
               <div className="px-6 pt-6 pb-4">
-                <h3 className="text-xl md:text-2xl font-medium tracking-tight uppercase text-white/90 group-hover:text-white transition-colors duration-300 mb-1">
+                <h3 className="text-xl md:text-2xl font-medium tracking-tight uppercase text-fg/90 group-hover:text-fg transition-colors duration-300 mb-1">
                   {projects[i].title}
                 </h3>
-                <span className="text-brand-neon font-mono text-xs tracking-widest uppercase">{projects[i].service}</span>
+                <span className="text-accent font-mono text-xs tracking-widest uppercase">{projects[i].service}</span>
               </div>
 
               {/* Image Container */}
               <div className="px-6 pb-6">
-                <div className="relative w-full aspect-[4/3] overflow-hidden rounded bg-[#111]">
+                <div className="relative w-full aspect-[4/3] overflow-hidden rounded bg-surface">
                   <div className="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors duration-700 z-10"></div>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -111,6 +112,7 @@ export default function SelectedWorks() {
           ))}
         </div>
 
+      </div>
     </section>
   );
 }

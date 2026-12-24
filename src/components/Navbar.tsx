@@ -1,100 +1,141 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { Moon, Sun } from "lucide-react";
 import Link from "next/link";
-import { Moon } from "lucide-react";
+import type { Lang } from "@/content/site";
+import { copy, contactHref } from "@/content/site";
 
-export default function Navbar() {
-  const [time, setTime] = useState("");
+const themeListeners = new Set<() => void>();
+function subscribeTheme(cb: () => void) {
+  themeListeners.add(cb);
+  return () => {
+    themeListeners.delete(cb);
+  };
+}
+const isDark = () => document.documentElement.classList.contains("dark");
 
+function ThemeToggle({ lang }: { lang: Lang }) {
+  const dark = useSyncExternalStore(subscribeTheme, isDark, () => false);
+  const label = lang === "id" ? (dark ? "Ganti ke mode terang" : "Ganti ke mode gelap") : dark ? "Switch to light mode" : "Switch to dark mode";
+  const toggle = () => {
+    const next = !isDark();
+    document.documentElement.classList.toggle("dark", next);
+    try {
+      localStorage.setItem("theme", next ? "dark" : "light");
+    } catch {
+      /* storage unavailable */
+    }
+    themeListeners.forEach((l) => l());
+  };
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      aria-label={label}
+      title={label}
+      className="flex h-10 w-10 shrink-0 items-center justify-center text-fg-2 transition-colors hover:text-accent"
+    >
+      {dark ? <Sun className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}
+    </button>
+  );
+}
+
+export default function Navbar({ lang }: { lang: Lang }) {
+  const t = copy[lang];
+  const contact = contactHref(lang);
+  const [active, setActive] = useState("");
+
+  const links = [
+    { name: t.nav.plans, href: "#plans", always: true },
+    { name: t.nav.how, href: "#how", always: true },
+    { name: t.nav.studio, href: "#services", always: false },
+    { name: t.nav.contact, href: "#contact", always: false },
+  ];
+
+  // Highlight the section that is in the middle of the screen.
   useEffect(() => {
-    const updateTime = () => {
-      // Indonesia is UTC+7 (WIB)
-      const now = new Date();
-      const options: Intl.DateTimeFormatOptions = {
-        timeZone: "Asia/Jakarta",
-        hour: "numeric",
-        minute: "2-digit",
-        hour12: true,
-      };
-      const timeString = new Intl.DateTimeFormat("en-US", options).format(now);
-      setTime(timeString);
+    const ids = ["plans", "how", "services", "contact"];
+    const els = ids.map((id) => document.getElementById(id)).filter((e): e is HTMLElement => !!e);
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive(`#${e.target.id}`);
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    els.forEach((el) => io.observe(el));
+    const onScroll = () => {
+      if (window.scrollY < 200) setActive("");
     };
-
-    updateTime();
-    const interval = setInterval(updateTime, 10000); // Update every 10 seconds for precision
-
-    return () => clearInterval(interval);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
-    const targetId = id.replace("#", "");
-    const element = document.getElementById(targetId);
+    const element = document.getElementById(id.replace("#", ""));
     if (element) {
-      const offset = 80; // Navbar height
-      const bodyRect = document.body.getBoundingClientRect().top;
-      const elementRect = element.getBoundingClientRect().top;
-      const elementPosition = elementRect - bodyRect;
-      const offsetPosition = elementPosition - offset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: "smooth",
-      });
-
-      // Update URL without jumping
+      const top = element.getBoundingClientRect().top - document.body.getBoundingClientRect().top - 24;
+      window.scrollTo({ top, behavior: "smooth" });
       window.history.pushState(null, "", id);
     }
   };
 
+  const other = lang === "id" ? { href: "/en", label: "EN", name: "English" } : { href: "/", label: "ID", name: "Indonesia" };
+
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between bg-[#0a0a0a] border-b border-white/10 px-6 h-20">
-      {/* Left Logo */}
-      <a
-        href="#home"
-        onClick={(e) => scrollToSection(e, "#home")}
-        className="flex items-center gap-3"
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/adtract-logo-mark-green.png" alt="" className="w-7 h-7" />
-        <span className="text-xl font-bold tracking-tight text-white leading-none">
-          adtract
-        </span>
-      </a>
+    <nav aria-label="Main" className="fixed left-1/2 top-3 z-50 max-w-[calc(100vw-1rem)] -translate-x-1/2 md:top-4">
+      <div className="flex items-stretch gap-1 border border-line-2 bg-bg/90 p-1 shadow-[0_10px_40px_rgba(var(--shadow-rgb),0.18)] backdrop-blur">
+        <a
+          href="#home"
+          onClick={(e) => scrollToSection(e, "#home")}
+          aria-label="adtract"
+          className="flex h-10 w-10 shrink-0 items-center justify-center"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/adtract-logo-mark-brand.png" alt="" className="h-8 w-8" />
+        </a>
 
-      {/* Middle Links */}
-      <div className="hidden lg:flex items-center text-[#999] text-sm font-medium">
-        {[
-          { name: "Home", href: "#home" },
-          { name: "Services", href: "#services" },
-          { name: "Work", href: "#work" },
-          { name: "Contact", href: "#contact" },
-        ].map((link, index, array) => (
-          <span key={link.name}>
+        <div className="flex items-center gap-0.5 bg-surface-2 px-0.5">
+          {links.map((l) => (
             <a
-              href={link.href}
-              onClick={(e) => scrollToSection(e, link.href)}
-              className="inline-block transition-all duration-300 hover:text-brand-neon hover:-translate-y-0.5"
+              key={l.href}
+              href={l.href}
+              onClick={(e) => scrollToSection(e, l.href)}
+              aria-current={active === l.href ? "true" : undefined}
+              className={`${l.always ? "inline-flex" : "hidden md:inline-flex"} h-9 items-center px-3 text-sm font-medium whitespace-nowrap transition-colors md:px-4 ${
+                active === l.href ? "bg-bg text-fg shadow-[0_1px_2px_rgba(var(--shadow-rgb),0.12)]" : "text-fg-3 hover:text-fg"
+              }`}
             >
-              {link.name}
+              {l.name}
             </a>
-            {index < array.length - 1 && <span className="mr-1">, </span>}
-          </span>
-        ))}
-      </div>
-
-      {/* Right Info & Toggle */}
-      <div className="hidden md:flex items-center gap-8">
-        <div className="flex flex-col text-xs text-[#999] leading-tight">
-          <p className="text-white">Based in Indonesia <span className="text-brand-neon font-medium ml-1">{time || "Loading..."}</span></p>
-          <p>AI-First Creative Solutions</p>
+          ))}
         </div>
-        <button className="flex items-center justify-end w-[52px] h-[28px] bg-brand-neon rounded-full p-1 cursor-pointer hover:bg-[#92eb29] transition-colors">
-          <div className="w-[20px] h-[20px] bg-white rounded-full flex items-center justify-center">
-            <Moon className="w-3 h-3 text-brand-neon" fill="currentColor" />
-          </div>
-        </button>
+
+        <div className="flex items-center">
+          <Link
+            href={other.href}
+            hrefLang={other.label.toLowerCase()}
+            aria-label={other.name}
+            title={other.name}
+            className="flex h-10 w-9 items-center justify-center text-xs font-semibold text-fg-2 transition-colors hover:text-accent"
+          >
+            {other.label}
+          </Link>
+          <ThemeToggle lang={lang} />
+        </div>
+
+        <a
+          href={contact}
+          className="hidden h-10 items-center whitespace-nowrap bg-brand-neon px-5 text-sm font-medium text-black transition-colors hover:bg-brand-hover sm:inline-flex"
+        >
+          {t.hero.ctaSecondary}
+        </a>
       </div>
     </nav>
   );
