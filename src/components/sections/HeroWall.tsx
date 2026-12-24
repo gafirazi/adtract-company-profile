@@ -100,18 +100,18 @@ export default function HeroWall({
 
       <div className="relative z-10 flex flex-col items-center text-center px-6 pt-24 pb-16 md:max-w-[46vw]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/adtract-logo-mark-brand.png" alt="" className="w-16 h-16 md:w-20 md:h-20" />
-        <p className="mt-6 inline-flex items-center gap-2 bg-fg/10 px-4 py-1.5 text-sm text-fg-2">
+        <img data-gsap="pop" src="/images/adtract-logo-mark-brand.png" alt="" className="w-16 h-16 md:w-20 md:h-20" />
+        <p data-gsap="fade" data-delay="0.3" className="mt-6 inline-flex items-center gap-2 bg-fg/10 px-4 py-1.5 text-sm text-fg-2">
           <span className="w-2 h-2 rounded-full bg-brand-3" aria-hidden />
           {t.badgeTop}: {t.badgeBig}
         </p>
-        <h1 className="mt-6 text-[11vw] md:text-[3.9vw] leading-[1.02] tracking-tight font-medium">
+        <h1 data-gsap="title" data-delay="0.45" className="mt-6 text-[11vw] md:text-[3.9vw] leading-[1.02] tracking-tight font-medium">
           {t.h1[0]} {t.h1[1]}
           <br />
           <span className="hl-swipe">{t.h1[2]}</span>
         </h1>
-        <p className="mt-6 max-w-md text-fg-2 text-base md:text-lg leading-snug">{t.sub}</p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
+        <p data-gsap="fade" data-delay="0.9" className="mt-6 max-w-md text-fg-2 text-base md:text-lg leading-snug">{t.sub}</p>
+        <div data-gsap="fade" data-delay="1.1" className="mt-8 flex flex-wrap justify-center gap-3">
           <a
             href="#plans"
             onClick={onPlans}
@@ -127,7 +127,7 @@ export default function HeroWall({
             {t.ctaSecondary}
           </a>
         </div>
-        <p className="mt-5 text-sm text-fg-2">{t.badgeBottom}</p>
+        <p data-gsap="fade" data-delay="1.3" className="mt-5 text-sm text-fg-2">{t.badgeBottom}</p>
       </div>
     </section>
   );

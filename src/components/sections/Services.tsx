@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { copy, contactHref, type Lang } from "@/content/site";
 import { Shell, Title, pad, muted } from "./shared";
@@ -43,9 +42,10 @@ export default function Services({ lang }: { lang: Lang }) {
               <br />
               {t.title[1]}
             </Title>
-            <p className={`mt-4 max-w-xl text-lg ${muted("dark")}`}>{t.sub}</p>
+            <p data-gsap="fade" data-delay="0.1" className={`mt-4 max-w-xl text-lg ${muted("dark")}`}>{t.sub}</p>
           </div>
           <a
+            data-gsap="fade" data-delay="0.2"
             href={contactHref(lang)}
             className="inline-flex shrink-0 items-center gap-2 self-start border border-line-2 px-6 py-3 font-medium text-fg transition-colors hover:border-accent hover:text-accent md:self-auto"
           >
@@ -60,20 +60,20 @@ export default function Services({ lang }: { lang: Lang }) {
             onScroll={sync}
             role="region"
             aria-roledescription="carousel"
+            data-gsap-group
+            data-from="right"
+            data-stagger="0.12"
             className="flex snap-x snap-mandatory gap-4 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {t.services.map((s, i) => {
               const Art = ARTS[i];
               return (
-                <motion.div
+                <div
                   key={s.title}
                   data-card
+                  data-gsap-item
                   role="group"
                   aria-roledescription="slide"
-                  initial={{ opacity: 0, y: 50 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.5, delay: i * 0.1 }}
                   className="group flex shrink-0 snap-start basis-[86%] sm:basis-[calc(50%-0.5rem)] lg:basis-[calc(33.333%-0.667rem)] flex-col bg-surface border border-line"
                 >
                   <Art />
@@ -84,7 +84,7 @@ export default function Services({ lang }: { lang: Lang }) {
                       <p className={`text-base leading-snug ${muted("dark")}`}>{s.desc}</p>
                     </div>
                   </div>
-                </motion.div>
+                </div>
               );
             })}
           </div>

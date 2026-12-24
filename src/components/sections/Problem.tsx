@@ -263,30 +263,30 @@ function Split({ lang }: { lang: Lang }) {
     <Shell tone="dark">
       <div className={`${pad} pt-16 md:pt-24 pb-10`}>
         <Title>{t.title}</Title>
-        <p className={`mt-5 text-lg max-w-xl ${muted("dark")}`}>{t.lead}</p>
+        <p data-gsap="fade" data-delay="0.1" className={`mt-5 text-lg max-w-xl ${muted("dark")}`}>{t.lead}</p>
       </div>
       <div className={`${pad} pb-8`}>
-      <div className="grid md:grid-cols-2 border border-line">
-        <div className="px-6 md:px-10 py-10 md:py-12 md:border-r border-line">
+      <div data-gsap-group data-stagger="0.18" className="grid md:grid-cols-2 border border-line">
+        <div data-gsap-item data-from="left" className="px-6 md:px-10 py-10 md:py-12 md:border-r border-line">
           <p className="text-lg font-medium text-fg-2">{t.story.colA}</p>
-          <p className="mt-4 text-5xl md:text-7xl font-bold tracking-tighter tabular-nums">{m(oldEnd)}</p>
+          <p data-gsap="count" className="mt-4 text-5xl md:text-7xl font-bold tracking-tighter tabular-nums">{m(oldEnd)}</p>
           <p className="mt-1 text-base text-fg-2">{t.chart.total}</p>
-          <ul className="mt-8 flex flex-col">
+          <ul data-gsap-group data-from="left" data-stagger="0.12" data-delay="0.3" className="mt-8 flex flex-col">
             {t.story.rows.slice(0, 3).map((r) => (
-              <li key={r.when} className="flex justify-between gap-6 py-3 border-t border-line text-base">
+              <li data-gsap-item key={r.when} className="flex justify-between gap-6 py-3 border-t border-line text-base">
                 <span className="text-fg-2">{r.when}</span>
                 <span className="text-right tabular-nums">{tpl(r.a, vars)}</span>
               </li>
             ))}
           </ul>
         </div>
-        <div className="px-6 md:px-10 pt-10 md:pt-12 pb-64 bg-surface text-fg glow-bottom [--glow-h:16rem]">
+        <div data-gsap-item data-from="right" className="px-6 md:px-10 pt-10 md:pt-12 pb-64 bg-surface text-fg glow-bottom [--glow-h:16rem]">
           <p className="text-lg font-medium">{t.story.colB}</p>
-          <p className="mt-4 text-5xl md:text-7xl font-bold tracking-tighter tabular-nums">{m(newEnd)}</p>
+          <p data-gsap="count" className="mt-4 text-5xl md:text-7xl font-bold tracking-tighter tabular-nums">{m(newEnd)}</p>
           <p className="mt-1 text-base text-fg-2">{t.chart.total}</p>
-          <ul className="mt-8 flex flex-col">
+          <ul data-gsap-group data-from="left" data-stagger="0.12" data-delay="0.5" className="mt-8 flex flex-col">
             {t.story.rows.slice(0, 3).map((r) => (
-              <li key={r.when} className="flex justify-between gap-6 py-3 border-t border-line text-base">
+              <li data-gsap-item key={r.when} className="flex justify-between gap-6 py-3 border-t border-line text-base">
                 <span className="text-fg-2">{r.when}</span>
                 <span className="text-right tabular-nums">{tpl(r.b, vars)}</span>
               </li>
@@ -294,7 +294,7 @@ function Split({ lang }: { lang: Lang }) {
           </ul>
         </div>
       </div>
-      <p className="mt-3 text-sm text-fg-3">{t.story.caption}</p>
+      <p data-gsap="fade" className="mt-3 text-sm text-fg-3">{t.story.caption}</p>
       </div>
     </Shell>
   );

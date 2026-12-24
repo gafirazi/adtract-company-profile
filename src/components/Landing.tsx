@@ -5,6 +5,7 @@ import { motion, MotionConfig } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import Animations from "@/components/Animations";
 import Contact from "@/components/Contact";
 import Services from "@/components/sections/Services";
 import { copy, contactHref, type Lang } from "@/content/site";
@@ -166,6 +167,7 @@ export default function Landing({ lang }: { lang: Lang }) {
       <Contact lang={lang} />
 
       <Footer lang={lang} />
+      <Animations />
       {showPicker && <DesignPicker pick={pick} onChange={updatePick} />}
     </main>
     </MotionConfig>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import dynamic from "next/dynamic";
 import { Check, ChevronDown, X } from "lucide-react";
 import { copy, type Lang } from "@/content/site";
@@ -18,7 +18,7 @@ export function Included({ lang, variant }: { lang: Lang; variant: IncludedVaria
       <Shell tone="dark">
         <div className={`${pad} py-14 md:py-20`}>
           <Title>{t.title}</Title>
-          <p className={`mt-4 text-lg max-w-xl ${muted("dark")}`}>{t.sub}</p>
+          <p data-gsap="fade" data-delay="0.1" className={`mt-4 text-lg max-w-xl ${muted("dark")}`}>{t.sub}</p>
           <ul className="mt-10 grid sm:grid-cols-2 gap-x-12">
             {t.items.map((it) => (
               <li key={it.title} className="flex gap-4 py-5 border-t border-line">
@@ -39,7 +39,7 @@ export function Included({ lang, variant }: { lang: Lang; variant: IncludedVaria
     <Shell tone="dark">
       <div className={`${pad} py-14 md:py-20`}>
         <Title>{t.title}</Title>
-        <p className={`mt-4 text-lg max-w-xl ${muted("dark")}`}>{t.sub}</p>
+        <p data-gsap="fade" data-delay="0.1" className={`mt-4 text-lg max-w-xl ${muted("dark")}`}>{t.sub}</p>
         <Bento lang={lang} />
       </div>
     </Shell>
@@ -67,7 +67,7 @@ function Tile({ cls, tone, lead, rest, children }: { cls: string; tone: Tone; le
     </p>
   );
   return (
-    <li className={`relative overflow-hidden p-5 md:p-6 flex flex-col ${glow ? "" : "justify-between"} ${tileTone[tone]} ${cls}`}>
+    <li data-gsap-item className={`relative overflow-hidden p-5 md:p-6 flex flex-col ${glow ? "" : "justify-between"} ${tileTone[tone]} ${cls}`}>
       {glow && text}
       <div className={`relative ${glow ? "mt-auto" : ""}`} aria-hidden>
         {children}
@@ -131,7 +131,7 @@ function Bento({ lang }: { lang: Lang }) {
       };
 
   return (
-    <ul className="mt-10 grid grid-cols-1 md:grid-cols-6 md:auto-rows-[minmax(180px,auto)] gap-3">
+    <ul data-gsap-group data-from="scale" data-stagger="0.09" className="mt-10 grid grid-cols-1 md:grid-cols-6 md:auto-rows-[minmax(180px,auto)] gap-3">
       {/* Domain */}
       <Tile cls="md:col-span-3 md:row-span-2 min-h-[340px]" tone="green" lead={T.domain[0]} rest={T.domain[1]}>
         <div className="bento-float mx-auto w-full max-w-sm bg-white p-3 text-black shadow-[0_24px_60px_rgba(0,0,0,0.16)]">
@@ -259,6 +259,44 @@ export function NotIncluded({ lang }: { lang: Lang }) {
 
 export type FaqVariant = "F1" | "F2";
 
+/** One question. It opens and closes by animating its height (grid rows 0fr to 1fr), so the answer slides instead of jumping. */
+function FaqItem({ q, a }: { q: string; a: string }) {
+  const [open, setOpen] = useState(false);
+  const uid = useId();
+  return (
+    <div className="border-b border-line-2">
+      <h3>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={`${uid}-panel`}
+          id={`${uid}-btn`}
+          onClick={() => setOpen((o) => !o)}
+          className="group flex w-full items-center justify-between gap-4 py-5 text-left cursor-pointer"
+        >
+          <span className={`text-lg md:text-xl font-medium transition-colors duration-300 ${open ? "text-accent" : "group-hover:text-accent"}`}>{q}</span>
+          <ChevronDown
+            className={`w-5 h-5 shrink-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${open ? "rotate-180 text-accent" : ""}`}
+            aria-hidden
+          />
+        </button>
+      </h3>
+      <div
+        id={`${uid}-panel`}
+        role="region"
+        aria-labelledby={`${uid}-btn`}
+        className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
+          open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+        }`}
+      >
+        <div className="overflow-hidden">
+          <p className={`pb-6 text-base md:text-lg max-w-2xl ${muted("dark")}`}>{a}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function Faq({ lang, variant }: { lang: Lang; variant: FaqVariant }) {
   const t = copy[lang].faq;
   const cats = Array.from(new Set(t.items.map((i) => i.cat)));
@@ -276,7 +314,7 @@ export function Faq({ lang, variant }: { lang: Lang; variant: FaqVariant }) {
         <div>
           <Title>{t.title}</Title>
           {variant === "F1" && (
-            <div className="mt-8 flex flex-wrap gap-2" role="group">
+            <div data-gsap="fade" data-delay="0.15" className="mt-8 flex flex-wrap gap-2" role="group">
               <button type="button" aria-pressed={cat === "all"} onClick={() => setCat("all")} className={tab(cat === "all")}>
                 {t.all}
               </button>
@@ -290,15 +328,9 @@ export function Faq({ lang, variant }: { lang: Lang; variant: FaqVariant }) {
         </div>
 
         {variant === "F1" ? (
-          <div className="border-t border-line-2">
+          <div data-gsap="fade" data-delay="0.1" className="border-t border-line-2">
             {items.map((f) => (
-              <details key={f.q} className="group border-b border-line-2">
-                <summary className="flex items-center justify-between gap-4 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-                  <span className="text-lg md:text-xl font-medium">{f.q}</span>
-                  <ChevronDown className="w-5 h-5 shrink-0 transition-transform group-open:rotate-180" aria-hidden />
-                </summary>
-                <p className={`pb-6 text-base md:text-lg max-w-2xl ${muted("dark")}`}>{f.a}</p>
-              </details>
+              <FaqItem key={f.q} q={f.q} a={f.a} />
             ))}
           </div>
         ) : (

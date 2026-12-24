@@ -288,3 +288,6 @@ body {
   .s2e-b, .s2w-flash, .s2u-click, .s2u-sel { opacity: 0; }
   .s2-steam { opacity: 0.4; }
 }
+
+/* GSAP reveals: hidden only while the animation script is active (class set in layout, removed for reduced motion) */
+.gsap-ready [data-gsap], .gsap-ready [data-gsap-item] { opacity: 0; }

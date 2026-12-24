@@ -13,7 +13,7 @@ export default function Plans({ lang, variant }: { lang: Lang; variant: PlansVar
     <Shell id="plans" tone="dark">
       <div className={`${pad} pt-16 md:pt-24 pb-10`}>
         <Title>{t.title}</Title>
-        <p className={`mt-4 text-lg ${muted("dark")}`}>{t.sub}</p>
+        <p data-gsap="fade" data-delay="0.1" className={`mt-4 text-lg ${muted("dark")}`}>{t.sub}</p>
       </div>
 
       {variant === "R2" && <AccordionRows lang={lang} />}
@@ -21,7 +21,7 @@ export default function Plans({ lang, variant }: { lang: Lang; variant: PlansVar
       {variant === "R4" && <Table lang={lang} />}
       {variant === "R1" && <Cards lang={lang} />}
 
-      <p className={`${pad} py-8 text-base ${muted("dark")}`}>{t.note}</p>
+      <p data-gsap="fade" className={`${pad} py-8 text-base ${muted("dark")}`}>{t.note}</p>
     </Shell>
   );
 }
@@ -32,12 +32,13 @@ function Cards({ lang, highlightIndex }: { lang: Lang; highlightIndex?: number }
   const contact = contactHref(lang);
   return (
     <div className={pad}>
-    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 border border-line divide-y md:divide-y-0 xl:divide-x divide-line">
+    <div data-gsap-group data-stagger="0.12" className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 border border-line divide-y md:divide-y-0 xl:divide-x divide-line">
       {t.items.map((p, i) => {
         const hl = highlightIndex === undefined ? !!p.highlight : i === highlightIndex;
         return (
           <div
             key={p.name}
+            data-gsap-item
             className={`flex flex-col px-6 py-8 md:py-10 md:border-b xl:border-b-0 md:border-line ${
               hl ? "grad-pop-2 text-black" : ""
             }`}
@@ -59,9 +60,9 @@ function Cards({ lang, highlightIndex }: { lang: Lang; highlightIndex?: number }
             {p.lead && (
               <p className={`text-base font-medium mb-3 ${hl ? "text-black" : "text-accent"}`}>{p.lead}</p>
             )}
-            <ul className="flex flex-col gap-3 flex-1">
+            <ul data-gsap-group data-from="left" data-stagger="0.06" data-delay="0.25" className="flex flex-col gap-3 flex-1">
               {p.features.map((f) => (
-                <li key={f} className="flex gap-3 text-base leading-snug">
+                <li data-gsap-item key={f} className="flex gap-3 text-base leading-snug">
                   <Check className={`w-5 h-5 mt-0.5 shrink-0 ${hl ? "text-black" : "text-accent"}`} />
                   <span className={hl ? "text-black/90" : "text-fg-2"}>{f}</span>
                 </li>

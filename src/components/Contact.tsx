@@ -17,10 +17,11 @@ export default function Contact({ lang }: { lang: Lang }) {
         <br />
         {t.contact.title[1]}
       </h2>
-      <p className="max-w-xl text-fg-2 text-xl md:text-2xl mb-10">{t.contact.text}</p>
+      <p data-gsap="fade" data-delay="0.2" className="max-w-xl text-fg-2 text-xl md:text-2xl mb-10">{t.contact.text}</p>
 
-      <div className="flex w-full max-w-md items-stretch justify-center gap-3 sm:w-auto sm:max-w-none">
+      <div data-gsap-group data-from="scale" data-stagger="0.12" data-delay="0.3" className="flex w-full max-w-md items-stretch justify-center gap-3 sm:w-auto sm:max-w-none">
         <a
+          data-gsap-item
           href={wa ?? "#contact"}
           className={`${btn} flex-1 sm:flex-none bg-brand-neon text-black hover:bg-brand-hover`}
         >
@@ -28,6 +29,7 @@ export default function Contact({ lang }: { lang: Lang }) {
           {t.contact.whatsapp}
         </a>
         <a
+          data-gsap-item
           href={emailHref(lang)}
           className={`${btn} flex-1 sm:flex-none border border-line-2 text-fg hover:border-accent hover:text-accent`}
         >
@@ -35,7 +37,7 @@ export default function Contact({ lang }: { lang: Lang }) {
           {t.contact.email}
         </a>
       </div>
-      <p className="mt-5 text-base text-fg-3 break-all">{EMAIL}</p>
+      <p data-gsap="fade" data-delay="0.6" className="mt-5 text-base text-fg-3 break-all">{EMAIL}</p>
     </section>
   );
 }

@@ -1,11 +1,10 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import {
   AnimatePresence,
   motion,
   useMotionValueEvent,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
@@ -212,8 +211,16 @@ function Timeline({ lang }: { lang: Lang }) {
 const STEP_AT = [0.1, 0.5, 0.9]; // scroll progress that parks on each step (used by the dots)
 const stepOf = (v: number) => (v < 0.3 ? 0 : v < 0.7 ? 1 : 2);
 
+const reduceQuery = "(prefers-reduced-motion: reduce)";
+const subscribeReduce = (cb: () => void) => {
+  const mq = window.matchMedia(reduceQuery);
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+};
+
 function Pinned({ lang }: { lang: Lang }) {
-  const reduce = useReducedMotion();
+  // The server always renders the story; the browser switches after hydration, so the two never disagree.
+  const reduce = useSyncExternalStore(subscribeReduce, () => window.matchMedia(reduceQuery).matches, () => false);
   if (reduce) return <Timeline lang={lang} />;
   return <PinnedStory lang={lang} />;
 }

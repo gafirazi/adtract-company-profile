@@ -22,6 +22,7 @@ export const pad = "mx-auto w-full max-w-[1360px] px-4 md:px-6";
 export function Title({ children, tone = "dark" }: { children: ReactNode; tone?: Tone }) {
   return (
     <h2
+      data-gsap="title"
       className={`text-4xl md:text-6xl font-medium tracking-tight leading-[1.05] ${
         tone === "dark" ? "text-fg" : "text-black"
       }`}
