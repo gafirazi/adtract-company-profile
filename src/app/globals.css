@@ -175,11 +175,13 @@ body {
   background:
     radial-gradient(ellipse 52% 80% at 50% 50%, rgba(var(--bg-rgb), 0.85) 0%, rgba(var(--bg-rgb), 0.5) 55%, rgba(var(--bg-rgb), 0) 100%);
 }
+/* phones and tablets: a single layer per side, so it stays calm */
+@media (max-width: 1023px) { .wall-col:not(.wall-mid) { display: none; } }
 @media (max-width: 767px) {
   .hero-wall { --wall-r: 420px; }
   .wall-scene { perspective: 1100px; }
   .wall-blend { background: radial-gradient(ellipse 46% 62% at 50% 50%, rgba(var(--bg-rgb), 0.9) 0%, rgba(var(--bg-rgb), 0.55) 60%, rgba(var(--bg-rgb), 0) 100%); }
-  .wall-col { --br-boost: 1; }
+  .wall-col { --br-boost: 1; transform: rotateY(var(--am)) translateZ(calc(var(--rv) - var(--r))); }
 }
 @media (prefers-reduced-motion: reduce) { .drum-a, .drum-b { animation: none; } }
 
@@ -289,5 +291,12 @@ body {
   .s2-steam { opacity: 0.4; }
 }
 
+@keyframes finder-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+@keyframes finder-marq { to { transform: translateX(-50%); } }
+@keyframes finder-blink { 50% { opacity: 0; } }
+
 /* GSAP reveals: hidden only while the animation script is active (class set in layout, removed for reduced motion) */
 .gsap-ready [data-gsap], .gsap-ready [data-gsap-item] { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) { .finder-anim { animation: none !important; } }

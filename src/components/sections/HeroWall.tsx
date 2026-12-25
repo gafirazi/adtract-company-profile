@@ -10,36 +10,38 @@ import { copy, type Lang } from "@/content/site";
  * Plain CSS 3D, native scroll, no scroll hijacking. Motion is off for "reduce motion".
  */
 
-const IMAGES = Array.from({ length: 12 }, (_, i) => `/images/wall/site-${String(i + 1).padStart(2, "0")}.jpg`);
+// Twelve sample sites per language: Indonesian ones in /images/wall, English ones in /images/wall/en.
+const wallImages = (lang: Lang) =>
+  Array.from({ length: 12 }, (_, i) => `/images/wall${lang === "en" ? "/en" : ""}/site-${String(i + 1).padStart(2, "0")}.jpg`);
 
 // Each column is a drum: 32 tiles on a ring around a horizontal axis, and the drum is placed
 // around the viewer (rotateY). Three layers per side, each at a different angle and depth.
 const TILES = 60;
 // rk: radius factor (smaller = closer to the viewer = on top of the stack), br: brightness of the layer
 const LEFT = [
-  { a: -54, dir: "a", dur: 170, off: 0, rk: 1.1, br: 0.5, wf: 0.48, side: "l" },
-  { a: -66, dir: "b", dur: 150, off: 5, rk: 1.0, br: 0.75, wf: 0.5, side: "l" },
-  { a: -79, dir: "a", dur: 190, off: 10, rk: 0.9, br: 1, wf: 0.54, side: "l" },
+  { a: -54, am: -41, dir: "a", dur: 170, off: 0, rk: 1.1, br: 0.5, wf: 0.48, side: "l" },
+  { a: -66, am: -49, dir: "b", dur: 150, off: 5, rk: 1.0, br: 0.75, wf: 0.5, side: "l" },
+  { a: -79, am: -57, dir: "a", dur: 190, off: 10, rk: 0.9, br: 1, wf: 0.54, side: "l" },
 ];
 const RIGHT = [
-  { a: 54, dir: "b", dur: 180, off: 7, rk: 1.1, br: 0.5, wf: 0.48, side: "r" },
-  { a: 66, dir: "a", dur: 160, off: 2, rk: 1.0, br: 0.75, wf: 0.5, side: "r" },
-  { a: 79, dir: "b", dur: 200, off: 12, rk: 0.9, br: 1, wf: 0.54, side: "r" },
+  { a: 54, am: 41, dir: "b", dur: 180, off: 7, rk: 1.1, br: 0.5, wf: 0.48, side: "r" },
+  { a: 66, am: 49, dir: "a", dur: 160, off: 2, rk: 1.0, br: 0.75, wf: 0.5, side: "r" },
+  { a: 79, am: 57, dir: "b", dur: 200, off: 12, rk: 0.9, br: 1, wf: 0.54, side: "r" },
 ];
 
-function Column({ a, dir, dur, off, rk, br, wf, side }: { a: number; dir: string; dur: number; off: number; rk: number; br: number; wf: number; side: string }) {
+function Column({ images, a, am, dir, dur, off, rk, br, wf, side }: { images: string[]; a: number; am: number; dir: string; dur: number; off: number; rk: number; br: number; wf: number; side: string }) {
   return (
     <div
       aria-hidden
-      className={`wall-col wall-${side}`}
-      style={{ ["--a" as string]: `${a}deg`, ["--rk" as string]: rk, ["--br" as string]: br, ["--wf" as string]: wf }}
+      className={`wall-col wall-${side}${Math.abs(a) === 66 ? " wall-mid" : ""}`}
+      style={{ ["--a" as string]: `${a}deg`, ["--am" as string]: `${am}deg`, ["--rk" as string]: rk, ["--br" as string]: br, ["--wf" as string]: wf }}
     >
       <div className={`wall-drum ${dir === "a" ? "drum-a" : "drum-b"}`} style={{ animationDuration: `${dur * 1.9}s` }}>
         {Array.from({ length: TILES }, (_, i) => (
           <div
             key={i}
             className="wall-tile"
-            style={{ ["--i" as string]: i, backgroundImage: `url(${IMAGES[((i % 12) + off) % IMAGES.length]})` }}
+            style={{ ["--i" as string]: i, backgroundImage: `url(${images[((i % 12) + off) % images.length]})` }}
           />
         ))}
       </div>
@@ -57,6 +59,7 @@ export default function HeroWall({
   onPlans: (e: React.MouseEvent<HTMLAnchorElement>) => void;
 }) {
   const t = copy[lang].hero;
+  const images = wallImages(lang);
   const root = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -89,10 +92,10 @@ export default function HeroWall({
       <div className="wall-scene absolute inset-0 pointer-events-none select-none max-md:opacity-80">
         <div className="wall-world">
           {LEFT.map((c) => (
-            <Column key={c.a} {...c} />
+            <Column key={c.a} images={images} {...c} />
           ))}
           {RIGHT.map((c) => (
-            <Column key={c.a} {...c} />
+            <Column key={c.a} images={images} {...c} />
           ))}
         </div>
       </div>

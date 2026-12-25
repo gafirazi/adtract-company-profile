@@ -250,8 +250,8 @@ function PinnedStory({ lang }: { lang: Lang }) {
 
   return (
     <section id="how" ref={ref} className="w-full bg-bg text-fg" style={{ height: "360vh" }}>
-      <div className="sticky top-0 h-[100dvh] flex flex-col justify-center pb-24 md:pb-28 pt-20 md:pt-8">
-        <div className={`${pad} flex flex-col gap-6 md:gap-10`}>
+      <div className="sticky top-0 h-[100dvh] flex flex-col pb-20 pt-24 md:pb-10 md:pt-28">
+        <div className={`${pad} my-auto flex flex-col gap-6 md:gap-8`}>
           <Title>{t.title}</Title>
 
           <div className="grid md:grid-cols-[1fr_1.1fr] gap-6 md:gap-14 items-center">
@@ -277,7 +277,7 @@ function PinnedStory({ lang }: { lang: Lang }) {
               </AnimatePresence>
             </div>
 
-            <div className="order-1 md:order-2 relative aspect-[4/3] max-h-[34dvh] md:max-h-none w-full bg-surface border border-line glow-bottom [--glow-h:45%]">
+            <div className="order-1 md:order-2 relative aspect-[4/3] max-h-[34dvh] md:max-h-[40dvh] w-full bg-surface border border-line glow-bottom [--glow-h:45%]">
               <svg viewBox="0 0 400 300" fill="none" className="relative z-10 h-full w-full p-4 md:p-6" aria-hidden>
                 <Art0 on={active === 0} />
                 <Art1 on={active === 1} />
@@ -287,7 +287,7 @@ function PinnedStory({ lang }: { lang: Lang }) {
           </div>
 
           {/* ruler */}
-          <div className="relative mt-2 md:mt-4 h-14">
+          <div className="relative mx-[18px] mt-2 h-14 md:mx-0 md:mt-4">
             <div
               aria-hidden
               className="absolute left-0 right-0 top-3 h-2 opacity-40"

@@ -111,6 +111,18 @@ export type Copy = {
     chat: ChatItem[];
     chatTitle: string;
   };
+  finder: {
+    pre: string;
+    words: string[];
+    end: string;
+    sub: string;
+    query: string;
+    pins: { label: string; img: number }[];
+    you: string;
+    note: string;
+    sample: string;
+    lit: string;
+  };
   plans: {
     title: string;
     sub: string;
@@ -241,6 +253,18 @@ const id: Copy = {
       { k: "me", t: "Tolong ganti jam buka jadi 09.00–18.00." },
       { k: "us", t: "Siap, sudah kami ubah." },
     ],
+  },
+  finder: {
+    pre: "Pelangganmu sedang mencari",
+    words: ["kafe", "klinik", "bengkel", "toko bangunan", "firma hukum", "laundry", "apotek", "sekolah musik"],
+    end: "Sudah ketemu kamu?",
+    sub: "Jam 9 malam, orang mengetik apa yang ia butuhkan di ponselnya. Yang punya website muncul sebagai pilihan, apa pun jenis usahanya.",
+    query: "kafe enak di bandung",
+    pins: [{ label: "Kafe", img: 7 }, { label: "Klinik", img: 5 }, { label: "Firma hukum", img: 2 }, { label: "Bengkel", img: 12 }, { label: "Toko", img: 11 }, { label: "Gym", img: 4 }, { label: "Sekolah", img: 8 }, { label: "Properti", img: 10 }],
+    you: "Usahamu?",
+    note: "Ini hanya contoh. Usaha apa pun bisa jadi pilihan pertama.",
+    sample: "Contoh tampilan, bukan klien nyata.",
+    lit: "Punya website",
   },
   plans: {
     title: "Pilih paketmu.",
@@ -544,6 +568,18 @@ const en: Copy = {
       { k: "me", t: "Please change the opening hours to 9am–6pm." },
       { k: "us", t: "Done, it's updated." },
     ],
+  },
+  finder: {
+    pre: "Your customers are searching for",
+    words: ["a café", "a clinic", "a garage", "a hardware store", "a law firm", "a laundry", "a pharmacy", "a music school"],
+    end: "Can they find you?",
+    sub: "At 9 pm people type what they need into their phone. The businesses with a website show up as the choice, whatever the kind of business.",
+    query: "good café in bandung",
+    pins: [{ label: "Café", img: 7 }, { label: "Clinic", img: 5 }, { label: "Law firm", img: 2 }, { label: "Garage", img: 12 }, { label: "Shop", img: 11 }, { label: "Gym", img: 4 }, { label: "School", img: 8 }, { label: "Property", img: 10 }],
+    you: "Your business?",
+    note: "These are only examples. Any business can be the first choice.",
+    sample: "Sample design, not a real client.",
+    lit: "Has a website",
   },
   plans: {
     title: "Choose your plan.",

@@ -8,6 +8,10 @@ import Footer from "@/components/Footer";
 import Animations from "@/components/Animations";
 import Contact from "@/components/Contact";
 import Services from "@/components/sections/Services";
+import Finder from "@/components/sections/Finder";
+import FinderStage from "@/components/sections/FinderStage";
+import FinderMap from "@/components/sections/FinderMap";
+import FinderNight from "@/components/sections/FinderNight";
 import { copy, contactHref, type Lang } from "@/content/site";
 import Problem from "@/components/sections/Problem";
 import How from "@/components/sections/How";
@@ -156,6 +160,7 @@ export default function Landing({ lang }: { lang: Lang }) {
       )}
 
       <Problem lang={lang} variant={pick.p} />
+      {pick.s === "S4" ? <FinderNight lang={lang} /> : pick.s === "S3" ? <FinderMap lang={lang} /> : pick.s === "S2" ? <FinderStage lang={lang} /> : <Finder lang={lang} />}
       <How lang={lang} variant={pick.h} />
       <Plans lang={lang} variant={pick.r} />
       <Included lang={lang} variant={pick.b} />

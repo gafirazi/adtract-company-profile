@@ -11,9 +11,10 @@ export type Pick = {
   b: "B1" | "B2";
   t: "T1" | "T0";
   f: "F1" | "F2";
+  s: "S1" | "S2" | "S3" | "S4";
 };
 
-export const DEFAULT_PICK: Pick = { x: "X2", p: "P5", h: "H5", r: "R1", b: "B1", t: "T0", f: "F1" };
+export const DEFAULT_PICK: Pick = { x: "X2", p: "P5", h: "H5", r: "R1", b: "B1", t: "T0", f: "F1", s: "S3" };
 
 const FIELDS: { key: keyof Pick; label: string; options: [string, string][] }[] = [
   {
@@ -73,6 +74,16 @@ const FIELDS: { key: keyof Pick; label: string; options: [string, string][] }[] 
     options: [
       ["T1", "T1 Tampilkan"],
       ["T0", "Sembunyikan"],
+    ],
+  },
+  {
+    key: "s",
+    label: "Bagian 'Pelangganmu mencari'",
+    options: [
+      ["S1", "S1 Dua kolom"],
+      ["S2", "S2 Panggung penuh"],
+      ["S3", "S3 Aplikasi peta tepi ke tepi (sekarang)"],
+      ["S4", "S4 Malam di kota"],
     ],
   },
   {

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { copy, EMAIL, WHATSAPP, type Lang } from "@/content/site";
 import { pad } from "@/components/sections/shared";
+import { rememberLang } from "@/lib/lang";
 
 export default function Footer({ lang }: { lang: Lang }) {
   const t = copy[lang];
@@ -65,12 +66,12 @@ export default function Footer({ lang }: { lang: Lang }) {
             <p className={head}>{f.langTitle}</p>
             <ul className={col}>
               <li>
-                <Link href="/" className={lang === "id" ? "text-fg font-medium" : link}>
+                <Link href="/" onClick={() => rememberLang("id")} className={lang === "id" ? "text-fg font-medium" : link}>
                   Indonesia
                 </Link>
               </li>
               <li>
-                <Link href="/en" className={lang === "en" ? "text-fg font-medium" : link}>
+                <Link href="/en" onClick={() => rememberLang("en")} className={lang === "en" ? "text-fg font-medium" : link}>
                   English
                 </Link>
               </li>

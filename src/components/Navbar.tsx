@@ -5,6 +5,7 @@ import { Moon, Sun } from "lucide-react";
 import Link from "next/link";
 import type { Lang } from "@/content/site";
 import { copy, contactHref } from "@/content/site";
+import { rememberLang } from "@/lib/lang";
 
 const themeListeners = new Set<() => void>();
 function subscribeTheme(cb: () => void) {
@@ -120,6 +121,7 @@ export default function Navbar({ lang }: { lang: Lang }) {
         <div className="flex items-center">
           <Link
             href={other.href}
+            onClick={() => rememberLang(lang === "id" ? "en" : "id")}
             hrefLang={other.label.toLowerCase()}
             aria-label={other.name}
             title={other.name}
