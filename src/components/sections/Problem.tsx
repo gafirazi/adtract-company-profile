@@ -257,8 +257,11 @@ function figures(lang: Lang) {
 /* P5: split screen, usual way against Adtract, both totals in view at once */
 function Split({ lang }: { lang: Lang }) {
   const t = copy[lang].problem;
-  const { c, m, oldEnd, newEnd } = figures(lang);
+  const { c, m } = figures(lang);
+  const oldEnd = c.build + c.monthly * 12 + c.renewal;
+  const newEnd = c.adtract * 12;
   const vars = { build: m(c.build), monthly: m(c.monthly), renewal: m(c.renewal), adtract: m(c.adtract) };
+  const sp = t.split;
   return (
     <Shell tone="dark">
       <div className={`${pad} pt-16 md:pt-24 pb-10`}>
@@ -268,33 +271,33 @@ function Split({ lang }: { lang: Lang }) {
       <div className={`${pad} pb-8`}>
       <div data-gsap-group data-stagger="0.18" className="grid md:grid-cols-2 border border-line">
         <div data-gsap-item data-from="left" className="px-6 md:px-10 py-10 md:py-12 md:border-r border-line">
-          <p className="text-lg font-medium text-fg-2">{t.story.colA}</p>
+          <p className="text-lg font-medium text-fg-2">{sp.colA}</p>
           <p data-gsap="count" className="mt-4 text-5xl md:text-7xl font-bold tracking-tighter tabular-nums">{m(oldEnd)}</p>
-          <p className="mt-1 text-base text-fg-2">{t.chart.total}</p>
+          <p className="mt-1 text-base text-fg-2">{t.split.total}</p>
           <ul data-gsap-group data-from="left" data-stagger="0.12" data-delay="0.3" className="mt-8 flex flex-col">
-            {t.story.rows.slice(0, 3).map((r) => (
-              <li data-gsap-item key={r.when} className="flex justify-between gap-6 py-3 border-t border-line text-base">
-                <span className="text-fg-2">{r.when}</span>
-                <span className="text-right tabular-nums">{tpl(r.a, vars)}</span>
+            {sp.rows.map((r) => (
+              <li data-gsap-item key={r.label} className="grid grid-cols-[7.5rem_1fr] md:grid-cols-[9rem_1fr] gap-4 py-3 border-t border-line text-base">
+                <span className="text-fg-2">{r.label}</span>
+                <span>{tpl(r.a, vars)}</span>
               </li>
             ))}
           </ul>
         </div>
         <div data-gsap-item data-from="right" className="px-6 md:px-10 pt-10 md:pt-12 pb-64 bg-surface text-fg glow-bottom [--glow-h:16rem]">
-          <p className="text-lg font-medium">{t.story.colB}</p>
+          <p className="text-lg font-medium">{sp.colB}</p>
           <p data-gsap="count" className="mt-4 text-5xl md:text-7xl font-bold tracking-tighter tabular-nums">{m(newEnd)}</p>
-          <p className="mt-1 text-base text-fg-2">{t.chart.total}</p>
+          <p className="mt-1 text-base text-fg-2">{t.split.total}</p>
           <ul data-gsap-group data-from="left" data-stagger="0.12" data-delay="0.5" className="mt-8 flex flex-col">
-            {t.story.rows.slice(0, 3).map((r) => (
-              <li data-gsap-item key={r.when} className="flex justify-between gap-6 py-3 border-t border-line text-base">
-                <span className="text-fg-2">{r.when}</span>
-                <span className="text-right tabular-nums">{tpl(r.b, vars)}</span>
+            {sp.rows.map((r) => (
+              <li data-gsap-item key={r.label} className="grid grid-cols-[7.5rem_1fr] md:grid-cols-[9rem_1fr] gap-4 py-3 border-t border-line text-base">
+                <span className="text-fg-2">{r.label}</span>
+                <span>{tpl(r.b, vars)}</span>
               </li>
             ))}
           </ul>
         </div>
       </div>
-      <p data-gsap="fade" className="mt-3 text-sm text-fg-3">{t.story.caption}</p>
+      <p data-gsap="fade" className="mt-3 text-sm text-fg-3">{sp.caption}</p>
       </div>
     </Shell>
   );

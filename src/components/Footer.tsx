@@ -1,5 +1,6 @@
 "use client";
 
+import { Wordmark } from "@/components/Logo";
 import Link from "next/link";
 import { copy, EMAIL, WHATSAPP, type Lang } from "@/content/site";
 import { pad } from "@/components/sections/shared";
@@ -23,7 +24,7 @@ export default function Footer({ lang }: { lang: Lang }) {
       <div className={`${pad} pt-14 md:pt-20`}>
         <div data-gsap-group data-stagger="0.1" className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_0.7fr]">
           <div data-gsap-item className="max-w-sm">
-            <p className="text-2xl font-medium tracking-tight">adtract</p>
+            <Wordmark className="h-7 w-auto text-fg" />
             <p className="mt-3 text-base text-fg-2 leading-relaxed">{f.desc}</p>
             <p className="mt-6 inline-flex items-center gap-2 border border-line-2 px-3 py-1.5 text-sm text-fg-2">
               <span aria-hidden className="h-2 w-2 rounded-full bg-brand-3" />

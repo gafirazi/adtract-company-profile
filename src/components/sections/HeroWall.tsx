@@ -49,11 +49,51 @@ function Column({ images, a, am, dir, dur, off, rk, br, wf, side }: { images: st
   );
 }
 
+function HeroBadge({ variant, lang, top, big }: { variant: string; lang: Lang; top: string; big: string }) {
+  const id = lang === "id";
+  const common = { "data-gsap": "fade", "data-delay": "0.3" } as const;
+  if (variant === "K1")
+    return (
+      <p {...common} className="border-l-2 border-brand-neon pl-3 text-left text-sm text-fg-2">
+        {top}: <span className="font-semibold text-fg">{big}</span>
+      </p>
+    );
+  if (variant === "K2")
+    return (
+      <p {...common} className="inline-flex items-baseline gap-2 border border-line-2 px-3 py-1.5 text-sm text-fg-2">
+        {top}
+        <span className="font-bold text-brand-neon">{big}</span>
+      </p>
+    );
+  if (variant === "K3")
+    return (
+      <p {...common} className="text-sm text-fg-2">
+        {top} <span className="font-semibold text-fg">{big}</span>, {id ? "semua sudah termasuk" : "everything included"}
+      </p>
+    );
+  if (variant === "K4")
+    return (
+      <p {...common} className="inline-flex items-baseline gap-2 text-sm text-fg-2">
+        <span className="line-through decoration-2">{id ? "Rp2.500.000" : "$250"}</span>
+        <span className="font-bold text-brand-neon">{big}</span>
+        {top}
+      </p>
+    );
+  return (
+    <p {...common} className="inline-flex items-center gap-2 bg-fg/10 px-4 py-1.5 text-sm text-fg-2">
+      <span className="w-2 h-2 rounded-full bg-brand-3" aria-hidden />
+      {top}: {big}
+    </p>
+  );
+}
+
 export default function HeroWall({
+  badge = "K0",
   lang,
   contact,
   onPlans,
 }: {
+  badge?: "K0" | "K1" | "K2" | "K3" | "K4";
   lang: Lang;
   contact: string;
   onPlans: (e: React.MouseEvent<HTMLAnchorElement>) => void;
@@ -100,14 +140,10 @@ export default function HeroWall({
         </div>
       </div>
       <div className="wall-blend absolute inset-0 pointer-events-none" />
+      <p className="absolute bottom-4 left-1/2 z-10 w-[min(92%,520px)] -translate-x-1/2 text-center text-xs text-fg-3">{t.wallNote}</p>
 
       <div className="relative z-10 flex flex-col items-center text-center px-6 pt-24 pb-16 md:max-w-[46vw]">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img data-gsap="pop" src="/images/adtract-logo-mark-brand.png" alt="" className="w-16 h-16 md:w-20 md:h-20" />
-        <p data-gsap="fade" data-delay="0.3" className="mt-6 inline-flex items-center gap-2 bg-fg/10 px-4 py-1.5 text-sm text-fg-2">
-          <span className="w-2 h-2 rounded-full bg-brand-3" aria-hidden />
-          {t.badgeTop}: {t.badgeBig}
-        </p>
+        <HeroBadge variant={badge} lang={lang} top={t.badgeTop} big={t.badgeBig} />
         <h1 data-gsap="title" data-delay="0.45" className="mt-6 text-[11vw] md:text-[3.9vw] leading-[1.02] tracking-tight font-medium">
           {t.h1[0]} {t.h1[1]}
           <br />

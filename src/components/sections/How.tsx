@@ -1,5 +1,6 @@
 "use client";
 
+import { LogoA } from "@/components/Logo";
 import { useRef, useState, useSyncExternalStore } from "react";
 import {
   AnimatePresence,
@@ -48,8 +49,7 @@ function Chat({ lang }: { lang: Lang }) {
         <div className="w-full max-w-md mx-auto lg:ml-auto">
           <div className="rounded-[2rem] border border-line-2 bg-surface p-4 md:p-5">
             <div className="flex items-center gap-3 pb-4 border-b border-line">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/adtract-logo-mark-brand.png" alt="" className="w-8 h-8" />
+              <LogoA className="h-8 w-auto text-fg" />
               <p className="font-medium">{t.chatTitle}</p>
             </div>
             <div className="flex flex-col gap-3 pt-5">

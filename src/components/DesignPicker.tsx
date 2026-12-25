@@ -12,9 +12,10 @@ export type Pick = {
   t: "T1" | "T0";
   f: "F1" | "F2";
   s: "S1" | "S2" | "S3" | "S4";
+  k: "K0" | "K1" | "K2" | "K3" | "K4";
 };
 
-export const DEFAULT_PICK: Pick = { x: "X2", p: "P5", h: "H5", r: "R1", b: "B1", t: "T0", f: "F1", s: "S3" };
+export const DEFAULT_PICK: Pick = { x: "X2", p: "P5", h: "H5", r: "R1", b: "B1", t: "T0", f: "F1", s: "S3", k: "K0" };
 
 const FIELDS: { key: keyof Pick; label: string; options: [string, string][] }[] = [
   {
@@ -84,6 +85,17 @@ const FIELDS: { key: keyof Pick; label: string; options: [string, string][] }[] 
       ["S2", "S2 Panggung penuh"],
       ["S3", "S3 Aplikasi peta tepi ke tepi (sekarang)"],
       ["S4", "S4 Malam di kota"],
+    ],
+  },
+  {
+    key: "k",
+    label: "Badge hero",
+    options: [
+      ["K0", "K0 Pil abu-abu (sekarang)"],
+      ["K1", "K1 Garis oranye di kiri"],
+      ["K2", "K2 Tag bergaris"],
+      ["K3", "K3 Satu kalimat"],
+      ["K4", "K4 Harga dicoret"],
     ],
   },
   {

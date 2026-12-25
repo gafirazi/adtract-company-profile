@@ -78,7 +78,7 @@ export default function Landing({ lang }: { lang: Lang }) {
     <main className="min-h-screen bg-bg text-fg selection:bg-brand-neon selection:text-black overflow-x-clip font-sans">
       <Navbar lang={lang} />
 
-      {pick.x === "X2" && <HeroWall lang={lang} contact={contact} onPlans={(e) => scrollTo(e, "plans")} />}
+      {pick.x === "X2" && <HeroWall badge={pick.k} lang={lang} contact={contact} onPlans={(e) => scrollTo(e, "plans")} />}
 
       {pick.x !== "X2" && (
         <>

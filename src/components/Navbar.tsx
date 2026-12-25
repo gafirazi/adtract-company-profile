@@ -1,5 +1,6 @@
 "use client";
 
+import { Wordmark } from "@/components/Logo";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
 import Link from "next/link";
@@ -96,10 +97,9 @@ export default function Navbar({ lang }: { lang: Lang }) {
           href="#home"
           onClick={(e) => scrollToSection(e, "#home")}
           aria-label="adtract"
-          className="flex h-10 w-10 shrink-0 items-center justify-center"
+          className="flex h-10 shrink-0 items-center justify-center px-2.5 max-[360px]:px-1.5"
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/adtract-logo-mark-brand.png" alt="" className="h-8 w-8" />
+          <Wordmark className="h-[18px] w-auto text-fg max-[360px]:h-[14px]" />
         </a>
 
         <div className="flex items-center gap-0.5 bg-surface-2 px-0.5">

@@ -38,7 +38,7 @@ export type Cost = { build: number; monthly: number; renewal: number; adtract: n
 // ID: from vendor pages (build about Rp1-1.95M incl. first-year domain+hosting, maintenance about
 // Rp150-500k/month, yearly renewal about Rp1.5M). EN: NOT researched, edit before publishing.
 export const cost: Record<Lang, Cost> = {
-  id: { build: 1_500_000, monthly: 300_000, renewal: 1_500_000, adtract: 250_000 },
+  id: { build: 5_000_000, monthly: 300_000, renewal: 1_500_000, adtract: 250_000 },
   en: { build: 1000, monthly: 60, renewal: 180, adtract: 29 },
 };
 
@@ -66,6 +66,7 @@ export type Copy = {
   hero: {
     h1: [string, string, string];
     sub: string;
+    wallNote: string;
     ctaPrimary: string;
     ctaSecondary: string;
     badgeTop: string;
@@ -100,6 +101,13 @@ export type Copy = {
       colA: string;
       colB: string;
       rows: { when: string; a: string; b: string }[];
+      caption: string;
+    };
+    split: {
+      total: string;
+      colA: string;
+      colB: string;
+      rows: { label: string; a: string; b: string }[];
       caption: string;
     };
   };
@@ -160,17 +168,18 @@ const id: Copy = {
   nav: { plans: "Paket", how: "Cara kerja", studio: "Studio", work: "Karya", contact: "Kontak" },
   navTagline: "AI-First Creative Solutions",
   hero: {
-    h1: ["Website", "profesional.", "Tanpa biaya awal."],
-    sub: "Satu biaya bulanan. Domain, hosting, keamanan, dan perawatan sudah termasuk.",
+    h1: ["Website", "profesional.", "Tanpa biaya pembuatan."],
+    sub: "Satu biaya bulanan, semua sudah termasuk. Dirancang khusus untuk brand-mu.",
+    wallNote: "12 contoh, 12 gaya berbeda. Tiap website dirancang untuk satu bisnis.",
     ctaPrimary: "Lihat paket",
     ctaSecondary: "Chat dengan kami",
-    badgeTop: "Biaya awal",
+    badgeTop: "Biaya pembuatan",
     badgeBig: "Rp0",
     badgeBottom: "Mulai Rp250.000 / bulan",
   },
   problem: {
     title: "Biasanya website itu ribet.",
-    lead: "Bayar di depan, bayar tiap tahun, bayar lagi untuk perawatan. Kami gabung semuanya jadi satu.",
+    lead: "Desain yang mirip website lain, bayar di depan, tagihan tiap tahun, perawatan ditagih terpisah. Kami rancang dan gabung semuanya jadi satu.",
     statement: [
       "Bayar mahal di depan.",
       "Tagihan domain dan hosting tiap tahun.",
@@ -215,6 +224,18 @@ const id: Copy = {
       ],
       caption: "Ilustrasi dari kisaran harga umum di pasar, dengan paket Starter sebagai pembanding.",
     },
+    split: {
+      total: "Total 12 bulan",
+      colA: "Website biasa",
+      colB: "Adtract",
+      rows: [
+        { label: "Desain", a: "Template yang sama dipakai banyak bisnis lain", b: "Dirancang khusus untuk brand-mu" },
+        { label: "Biaya", a: "Bayar {build} di depan", b: "Rp0 di depan, {adtract} per bulan" },
+        { label: "Domain dan hosting", a: "Diperpanjang dan ditagih sendiri, {renewal} per tahun", b: "Sudah termasuk" },
+        { label: "Perawatan", a: "Ditagih terpisah, sekitar {monthly} per bulan", b: "Sudah termasuk" },
+      ],
+      caption: "Angka cara biasa adalah ilustrasi dari kisaran harga umum di pasar, dengan paket Starter sebagai pembanding.",
+    },
   },
   how: {
     title: "Cara kerjanya.",
@@ -225,11 +246,11 @@ const id: Copy = {
         title: "Kirim brief",
         text: "Ceritakan bisnismu dan apa yang kamu mau dari website.",
         send: "Logo, foto, info bisnis, dan contoh website yang kamu suka.",
-        get: "Konfirmasi paket dan daftar halaman yang akan dibuat.",
+        get: "Konfirmasi paket, arah visual untuk brand-mu, dan daftar halaman.",
       },
       {
         title: "Kami rancang dan luncurkan",
-        text: "Website dirancang sesuai brand-mu. Urusan teknis kami yang pegang.",
+        text: "Kami merancang websitemu khusus untuk brand-mu, dari tata letak sampai warna. Urusan teknis kami yang pegang.",
         send: "Cek hasilnya dan beri tahu kalau ada yang ingin diubah.",
         get: "Website live di domainmu, lengkap dengan SSL dan analytics.",
       },
@@ -278,7 +299,7 @@ const id: Copy = {
         price: "Rp250.000",
         features: [
           "Sampai 5 halaman",
-          "Desain sesuai brand-mu, responsif di semua layar",
+          "Dirancang khusus untuk brand-mu, responsif di semua layar",
           "Form kontak atau tombol WhatsApp, Google Maps",
           "SEO dasar dan analytics",
           "1 edit kecil per bulan",
@@ -321,7 +342,7 @@ const id: Copy = {
         price: null,
         priceNote: "Sesuai kebutuhan",
         features: [
-          "Desain sepenuhnya khusus",
+          "Fitur dan integrasi sesuai kebutuhan organisasi",
           "CMS atau backend sendiri",
           "Integrasi CRM, pembayaran, booking",
           "E-commerce dan multi-situs",
@@ -413,7 +434,7 @@ const id: Copy = {
     items: [
       {
         cat: "Paket",
-        q: "Apa maksud tanpa biaya awal?",
+        q: "Apa maksud tanpa biaya pembuatan?",
         a: "Kamu tidak membayar biaya pembuatan website. Yang ada hanya biaya langganan bulanan, dan di dalamnya sudah ada domain, hosting, keamanan, dan perawatan.",
       },
       {
@@ -435,6 +456,11 @@ const id: Copy = {
         cat: "Edit",
         q: "Bagaimana cara minta edit?",
         a: "Kirim lewat WhatsApp atau email. Permintaan masuk antrean sesuai paketmu.",
+      },
+      {
+        cat: "Paket",
+        q: "Apakah websiteku akan mirip dengan klien lain?",
+        a: "Tidak. Setiap website dirancang untuk satu bisnis, mulai dari tata letak, warna, sampai tipografi. Contoh di halaman ini semuanya berbeda karena memang dirancang berbeda.",
       },
       {
         cat: "Kontrak",
@@ -462,7 +488,7 @@ const id: Copy = {
   },
   footer: "© 2026 Adtract. Hak cipta dilindungi.",
   footerInfo: {
-    desc: "Website profesional untuk bisnis kecil. Satu biaya bulanan, tanpa biaya awal.",
+    desc: "Website profesional untuk bisnis kecil. Satu biaya bulanan, tanpa biaya pembuatan.",
     status: "Menerima proyek baru",
     navTitle: "Jelajahi",
     contactTitle: "Hubungi kami",
@@ -476,7 +502,8 @@ const en: Copy = {
   navTagline: "AI-First Creative Solutions",
   hero: {
     h1: ["Professional", "websites.", "No upfront cost."],
-    sub: "One monthly fee. Domain, hosting, security and maintenance included.",
+    sub: "One monthly fee, everything included. Designed for your brand.",
+    wallNote: "12 examples, 12 different styles. Each website is designed for one business.",
     ctaPrimary: "See plans",
     ctaSecondary: "Talk to us",
     badgeTop: "Upfront cost",
@@ -530,6 +557,18 @@ const en: Copy = {
       ],
       caption: "Illustration based on typical market ranges, compared with the Starter plan.",
     },
+    split: {
+      total: "12-month total",
+      colA: "A typical website",
+      colB: "Adtract",
+      rows: [
+        { label: "Design", a: "The same template used by many other businesses", b: "Designed specifically for your brand" },
+        { label: "Cost", a: "Pay {build} upfront", b: "$0 upfront, {adtract} a month" },
+        { label: "Domain and hosting", a: "Renewed and billed by you, {renewal} a year", b: "Included" },
+        { label: "Maintenance", a: "Billed separately, around {monthly} a month", b: "Included" },
+      ],
+      caption: "The usual-way figures are an illustration based on typical market ranges, compared with the Starter plan.",
+    },
   },
   how: {
     title: "How it works.",
@@ -540,11 +579,11 @@ const en: Copy = {
         title: "Send your brief",
         text: "Tell us about your business and what you want from the website.",
         send: "Logo, photos, business info and a few sites you like.",
-        get: "Plan confirmation and the list of pages we'll build.",
+        get: "Plan confirmation, a visual direction for your brand, and the list of pages.",
       },
       {
         title: "We design and launch",
-        text: "Your site is designed around your brand. We handle the technical side.",
+        text: "We design your website specifically for your brand, from layout to colour. We handle the technical side.",
         send: "Review the result and tell us what to change.",
         get: "Your site live on your domain, with SSL and analytics.",
       },
@@ -593,7 +632,7 @@ const en: Copy = {
         price: "$29",
         features: [
           "Up to 5 pages",
-          "Designed around your brand, responsive on every screen",
+          "Designed specifically for your brand, responsive on every screen",
           "Contact form or WhatsApp button, Google Maps",
           "Basic SEO and analytics",
           "1 small edit per month",
@@ -750,6 +789,11 @@ const en: Copy = {
         cat: "Edits",
         q: "How do I request an edit?",
         a: "Send it by WhatsApp or email. Requests join the queue for your plan.",
+      },
+      {
+        cat: "Plans",
+        q: "Will my website look like other clients' websites?",
+        a: "No. Every website is designed for one business, from layout and colour to typography. The examples on this page all look different because each was designed differently.",
       },
       {
         cat: "Contract",
