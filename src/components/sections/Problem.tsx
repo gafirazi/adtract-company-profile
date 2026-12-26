@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { copy, cost, money, oldCost, tpl, type Lang } from "@/content/site";
+import { cost, oldCost, tpl, type Lang } from "@/content/site";
+import { useCopy, useCurrency } from "@/lib/currency";
 import { Shell, Title, pad, muted } from "./shared";
 
 export type ProblemVariant = "P1" | "P2" | "P3" | "P4" | "P5" | "P6" | "P7" | "P8";
@@ -19,10 +20,10 @@ export default function Problem({ lang, variant }: { lang: Lang; variant: Proble
 
 /* P1: a bill that toggles between the usual way and Adtract */
 function Ledger({ lang }: { lang: Lang }) {
-  const t = copy[lang].problem;
-  const c = cost[lang];
+  const t = useCopy(lang).problem;
+  const { cur, m } = useCurrency(lang);
+  const c = cost[cur];
   const [mode, setMode] = useState<"old" | "new">("old");
-  const m = (n: number) => money(lang, n);
   const oldTotal = c.build + c.monthly * 12;
   const newTotal = c.adtract * 12;
 
@@ -104,9 +105,9 @@ function Total({ label, amount, sub }: { label: string; amount: string; sub?: st
 
 /* P2: cumulative cost over 24 months, drawn as a line chart */
 function Chart({ lang }: { lang: Lang }) {
-  const t = copy[lang].problem;
-  const c = cost[lang];
-  const m = (n: number) => money(lang, n);
+  const t = useCopy(lang).problem;
+  const { cur, m } = useCurrency(lang);
+  const c = cost[cur];
   const W = 640;
   const H = 320;
   const L = 16;
@@ -174,7 +175,7 @@ function Chart({ lang }: { lang: Lang }) {
 
 /* P3: a giant statement, the old costs struck out */
 function Statement({ lang }: { lang: Lang }) {
-  const t = copy[lang].problem;
+  const t = useCopy(lang).problem;
   return (
     <Shell tone="neon">
       <div className={`${pad} py-16 md:py-28`}>
@@ -198,9 +199,9 @@ function Statement({ lang }: { lang: Lang }) {
 
 /* P4: two businesses side by side */
 function Story({ lang }: { lang: Lang }) {
-  const t = copy[lang].problem;
-  const c = cost[lang];
-  const m = (n: number) => money(lang, n);
+  const t = useCopy(lang).problem;
+  const { cur, m } = useCurrency(lang);
+  const c = cost[cur];
   const vars = {
     build: m(c.build),
     monthly: m(c.monthly),
@@ -248,16 +249,16 @@ function Story({ lang }: { lang: Lang }) {
 }
 
 /* Shared figures for the first-view comparisons (nothing to click) */
-function figures(lang: Lang) {
-  const c = cost[lang];
-  const m = (n: number) => money(lang, n);
+function useFigures(lang: Lang) {
+  const { cur, m } = useCurrency(lang);
+  const c = cost[cur];
   return { c, m, oldEnd: oldCost(c, 24), newEnd: c.adtract * 24 };
 }
 
 /* P5: split screen, usual way against Adtract, both totals in view at once */
 function Split({ lang }: { lang: Lang }) {
-  const t = copy[lang].problem;
-  const { c, m } = figures(lang);
+  const t = useCopy(lang).problem;
+  const { c, m } = useFigures(lang);
   const oldEnd = c.build + c.monthly * 12 + c.renewal;
   const newEnd = c.adtract * 12;
   const vars = { build: m(c.build), monthly: m(c.monthly), renewal: m(c.renewal), adtract: m(c.adtract) };
@@ -305,8 +306,8 @@ function Split({ lang }: { lang: Lang }) {
 
 /* P6: the usual bills piled up on the left, one single bill on the right */
 function Stack({ lang }: { lang: Lang }) {
-  const t = copy[lang].problem;
-  const { c, m, oldEnd } = figures(lang);
+  const t = useCopy(lang).problem;
+  const { c, m, oldEnd } = useFigures(lang);
   const bills = [
     { label: t.ledger.build, amount: m(c.build), tilt: "-rotate-2 md:-rotate-3", shift: "" },
     { label: t.ledger.maintenance, amount: m(c.monthly * 12), tilt: "rotate-1 md:rotate-2", shift: "ml-4 md:ml-10 mt-3" },
@@ -346,8 +347,8 @@ function Stack({ lang }: { lang: Lang }) {
 
 /* P7: two bars drawn to the same scale, the difference is visible at a glance */
 function Bars({ lang }: { lang: Lang }) {
-  const t = copy[lang].problem;
-  const { m, oldEnd, newEnd } = figures(lang);
+  const t = useCopy(lang).problem;
+  const { m, oldEnd, newEnd } = useFigures(lang);
   const pct = Math.round((newEnd / oldEnd) * 100);
   return (
     <Shell tone="dark">
@@ -378,8 +379,8 @@ function Bars({ lang }: { lang: Lang }) {
 
 /* P8: huge typographic numbers, old total struck out, new total below */
 function BigNumbers({ lang }: { lang: Lang }) {
-  const t = copy[lang].problem;
-  const { m, oldEnd, newEnd } = figures(lang);
+  const t = useCopy(lang).problem;
+  const { m, oldEnd, newEnd } = useFigures(lang);
   return (
     <Shell tone="light">
       <div className={`${pad} py-16 md:py-24`}>

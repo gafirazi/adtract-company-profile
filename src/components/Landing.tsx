@@ -12,7 +12,8 @@ import Finder from "@/components/sections/Finder";
 import FinderStage from "@/components/sections/FinderStage";
 import FinderMap from "@/components/sections/FinderMap";
 import FinderNight from "@/components/sections/FinderNight";
-import { copy, contactHref, type Lang } from "@/content/site";
+import { contactHref, type Lang } from "@/content/site";
+import { useCopy } from "@/lib/currency";
 import Problem from "@/components/sections/Problem";
 import How from "@/components/sections/How";
 import Plans from "@/components/sections/Plans";
@@ -44,7 +45,7 @@ const getSearch = () => window.location.search;
 const getServerSearch = () => "";
 
 export default function Landing({ lang }: { lang: Lang }) {
-  const t = copy[lang];
+  const t = useCopy(lang);
   const contact = contactHref(lang);
 
   // Section designs can be previewed with ?design=1 (and e.g. &p=P2&h=H3). The picker is hidden otherwise.

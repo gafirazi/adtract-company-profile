@@ -2,13 +2,14 @@
 
 import { useState } from "react";
 import { ArrowRight, Check, ChevronDown, Minus } from "lucide-react";
-import { copy, contactHref, type Lang, type Plan } from "@/content/site";
+import { contactHref, type Lang, type Plan } from "@/content/site";
+import { useCopy } from "@/lib/currency";
 import { Shell, Title, pad, muted } from "./shared";
 
 export type PlansVariant = "R1" | "R2" | "R3" | "R4";
 
 export default function Plans({ lang, variant }: { lang: Lang; variant: PlansVariant }) {
-  const t = copy[lang].plans;
+  const t = useCopy(lang).plans;
   return (
     <Shell id="plans" tone="dark">
       <div className={`${pad} pt-16 md:pt-24 pb-10`}>
@@ -28,7 +29,7 @@ export default function Plans({ lang, variant }: { lang: Lang; variant: PlansVar
 
 /* R1: four cards */
 function Cards({ lang, highlightIndex }: { lang: Lang; highlightIndex?: number }) {
-  const t = copy[lang].plans;
+  const t = useCopy(lang).plans;
   const contact = contactHref(lang);
   return (
     <div className={pad}>
@@ -88,7 +89,7 @@ function Cards({ lang, highlightIndex }: { lang: Lang; highlightIndex?: number }
 
 /* R2: one expandable row per plan (native details, readable without JS) */
 function AccordionRows({ lang }: { lang: Lang }) {
-  const t = copy[lang].plans;
+  const t = useCopy(lang).plans;
   const contact = contactHref(lang);
   return (
     <div className="border-t border-line">
@@ -135,7 +136,7 @@ function AccordionRows({ lang }: { lang: Lang }) {
 
 /* R3: three questions, then a recommendation, with all the cards below */
 function Selector({ lang }: { lang: Lang }) {
-  const t = copy[lang].plans;
+  const t = useCopy(lang).plans;
   const s = t.selector;
   const [answers, setAnswers] = useState<(number | null)[]>(() => s.questions.map(() => null));
   const done = answers.every((a) => a !== null);
@@ -199,7 +200,7 @@ function Selector({ lang }: { lang: Lang }) {
 
 /* R4: comparison table */
 function Table({ lang }: { lang: Lang }) {
-  const t = copy[lang].plans;
+  const t = useCopy(lang).plans;
   const contact = contactHref(lang);
   const cell = (v: string) =>
     v === "yes" ? (

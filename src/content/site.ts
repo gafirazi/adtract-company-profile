@@ -32,18 +32,36 @@ export type Plan = {
   highlight?: boolean;
 };
 
+/** Currency follows where the visitor is (set by the edge worker), not which language they read. */
+export type Cur = "idr" | "usd";
+export const defaultCur = (lang: Lang): Cur => (lang === "id" ? "idr" : "usd");
+
+/** Plan prices live in the copy as %zero% %starter% %growth% %pro% and are filled in per currency. */
+export const PRICES: Record<Cur, Record<"zero" | "starter" | "growth" | "pro", string>> = {
+  idr: { zero: "Rp0", starter: "Rp250.000", growth: "Rp350.000", pro: "Rp600.000" },
+  usd: { zero: "$0", starter: "$29", growth: "$49", pro: "$99" },
+};
+
+export function localize<T>(value: T, prices: Record<string, string>): T {
+  if (typeof value === "string") return value.replace(/%(\w+)%/g, (m, k) => prices[k] ?? m) as T;
+  if (Array.isArray(value)) return value.map((v) => localize(v, prices)) as T;
+  if (value && typeof value === "object")
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, localize(v, prices)])) as T;
+  return value;
+}
+
 export type Cost = { build: number; monthly: number; renewal: number; adtract: number };
 
 // Illustrative figures for the "usual way" comparison (shown with an "illustration" label).
 // ID: from vendor pages (build about Rp1-1.95M incl. first-year domain+hosting, maintenance about
-// Rp150-500k/month, yearly renewal about Rp1.5M). EN: NOT researched, edit before publishing.
-export const cost: Record<Lang, Cost> = {
-  id: { build: 5_000_000, monthly: 300_000, renewal: 1_500_000, adtract: 250_000 },
-  en: { build: 1000, monthly: 60, renewal: 180, adtract: 29 },
+// Rp150-500k/month, yearly renewal about Rp1.5M). USD: low end of a freelancer-built 1-5 page site, AI-assisted (2026 estimates from vendor and agency blogs).
+export const cost: Record<Cur, Cost> = {
+  idr: { build: 5_000_000, monthly: 300_000, renewal: 1_400_000, adtract: 250_000 },
+  usd: { build: 1500, monthly: 50, renewal: 100, adtract: 29 },
 };
 
-export function money(lang: Lang, n: number): string {
-  return lang === "id"
+export function money(cur: Cur, n: number): string {
+  return cur === "idr"
     ? "Rp" + n.toLocaleString("id-ID")
     : "$" + n.toLocaleString("en-US");
 }
@@ -174,8 +192,8 @@ const id: Copy = {
     ctaPrimary: "Lihat paket",
     ctaSecondary: "Chat dengan kami",
     badgeTop: "Biaya pembuatan",
-    badgeBig: "Rp0",
-    badgeBottom: "Mulai Rp250.000 / bulan",
+    badgeBig: "%zero%",
+    badgeBottom: "Mulai %starter% / bulan",
   },
   problem: {
     title: "Biasanya website itu ribet.",
@@ -217,7 +235,7 @@ const id: Copy = {
       colA: "Usaha A, cara biasa",
       colB: "Usaha B, Adtract",
       rows: [
-        { when: "Hari pertama", a: "Bayar biaya pembuatan {build}", b: "Bayar Rp0" },
+        { when: "Hari pertama", a: "Bayar biaya pembuatan {build}", b: "Bayar %zero%" },
         { when: "Tiap bulan", a: "Perawatan {monthly}", b: "{adtract}, semuanya termasuk" },
         { when: "Tahun ke-2", a: "Perpanjangan domain dan hosting {renewal}", b: "Tidak ada tagihan tambahan" },
         { when: "Total 24 bulan", a: "{oldTotal}", b: "{newTotal}" },
@@ -230,7 +248,7 @@ const id: Copy = {
       colB: "Adtract",
       rows: [
         { label: "Desain", a: "Template yang sama dipakai banyak bisnis lain", b: "Dirancang khusus untuk brand-mu" },
-        { label: "Biaya", a: "Bayar {build} di depan", b: "Rp0 di depan, {adtract} per bulan" },
+        { label: "Biaya", a: "Bayar {build} di depan", b: "%zero% di depan, {adtract} per bulan" },
         { label: "Domain dan hosting", a: "Diperpanjang dan ditagih sendiri, {renewal} per tahun", b: "Sudah termasuk" },
         { label: "Perawatan", a: "Ditagih terpisah, sekitar {monthly} per bulan", b: "Sudah termasuk" },
       ],
@@ -296,7 +314,7 @@ const id: Copy = {
       {
         name: "Starter",
         tagline: "Tampil online dan terlihat profesional.",
-        price: "Rp250.000",
+        price: "%starter%",
         features: [
           "Sampai 5 halaman",
           "Dirancang khusus untuk brand-mu, responsif di semua layar",
@@ -309,7 +327,7 @@ const id: Copy = {
       {
         name: "Growth",
         tagline: "Website yang mendatangkan enquiry.",
-        price: "Rp350.000",
+        price: "%growth%",
         lead: "Semua di Starter, ditambah",
         features: [
           "Sampai 8 halaman",
@@ -324,7 +342,7 @@ const id: Copy = {
       {
         name: "Pro",
         tagline: "Terus tumbuh bersama bisnismu.",
-        price: "Rp600.000",
+        price: "%pro%",
         lead: "Semua di Growth, ditambah",
         features: [
           "Sampai 12 halaman dan 2 bahasa",
@@ -507,8 +525,8 @@ const en: Copy = {
     ctaPrimary: "See plans",
     ctaSecondary: "Talk to us",
     badgeTop: "Upfront cost",
-    badgeBig: "$0",
-    badgeBottom: "From $29 / month",
+    badgeBig: "%zero%",
+    badgeBottom: "From %starter% / month",
   },
   problem: {
     title: "Websites are usually a hassle.",
@@ -550,7 +568,7 @@ const en: Copy = {
       colA: "Business A, the usual way",
       colB: "Business B, Adtract",
       rows: [
-        { when: "Day one", a: "Pays a build fee of {build}", b: "Pays $0" },
+        { when: "Day one", a: "Pays a build fee of {build}", b: "Pays %zero%" },
         { when: "Every month", a: "Maintenance {monthly}", b: "{adtract}, everything included" },
         { when: "Year 2", a: "Domain and hosting renewal {renewal}", b: "No extra bill" },
         { when: "24-month total", a: "{oldTotal}", b: "{newTotal}" },
@@ -563,7 +581,7 @@ const en: Copy = {
       colB: "Adtract",
       rows: [
         { label: "Design", a: "The same template used by many other businesses", b: "Designed specifically for your brand" },
-        { label: "Cost", a: "Pay {build} upfront", b: "$0 upfront, {adtract} a month" },
+        { label: "Cost", a: "Pay {build} upfront", b: "%zero% upfront, {adtract} a month" },
         { label: "Domain and hosting", a: "Renewed and billed by you, {renewal} a year", b: "Included" },
         { label: "Maintenance", a: "Billed separately, around {monthly} a month", b: "Included" },
       ],
@@ -629,7 +647,7 @@ const en: Copy = {
       {
         name: "Starter",
         tagline: "Get online and look professional.",
-        price: "$29",
+        price: "%starter%",
         features: [
           "Up to 5 pages",
           "Designed specifically for your brand, responsive on every screen",
@@ -642,7 +660,7 @@ const en: Copy = {
       {
         name: "Growth",
         tagline: "A website that brings in enquiries.",
-        price: "$49",
+        price: "%growth%",
         lead: "Everything in Starter, plus",
         features: [
           "Up to 8 pages",
@@ -657,7 +675,7 @@ const en: Copy = {
       {
         name: "Pro",
         tagline: "A website that keeps growing with you.",
-        price: "$99",
+        price: "%pro%",
         lead: "Everything in Growth, plus",
         features: [
           "Up to 12 pages and 2 languages",

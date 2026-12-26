@@ -2,7 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import { ArrowRight } from "lucide-react";
-import { copy, type Lang } from "@/content/site";
+import { type Lang } from "@/content/site";
+import { useCopy } from "@/lib/currency";
 
 /**
  * Hero with two curved walls of sample website pages. The walls drift upward on their own
@@ -98,7 +99,7 @@ export default function HeroWall({
   contact: string;
   onPlans: (e: React.MouseEvent<HTMLAnchorElement>) => void;
 }) {
-  const t = copy[lang].hero;
+  const t = useCopy(lang).hero;
   const images = wallImages(lang);
   const root = useRef<HTMLElement>(null);
   const fade = useRef<HTMLDivElement>(null);
