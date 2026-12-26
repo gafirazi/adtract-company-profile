@@ -64,15 +64,19 @@ export default function Animations() {
             type: "lines",
             mask: "lines",
             autoSplit: true,
-            onSplit: (self) =>
-              gsap.from(self.lines, {
-                yPercent: 110,
+            onSplit: (self) => {
+              // The line masks clip at the line box, which cuts descenders (y, g, p) at tight leading.
+              // Give each mask room underneath and pull the layout back with a negative margin.
+              self.masks.forEach((m) => Object.assign((m as HTMLElement).style, { paddingBottom: "0.2em", marginBottom: "-0.2em" }));
+              return gsap.from(self.lines, {
+                yPercent: 125,
                 duration: 0.9,
                 ease: "power4.out",
                 stagger: 0.1,
                 delay: delayOf(el),
                 scrollTrigger: trig(el),
-              }),
+              });
+            },
           });
         });
 

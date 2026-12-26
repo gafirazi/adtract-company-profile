@@ -101,16 +101,27 @@ export default function HeroWall({
   const t = copy[lang].hero;
   const images = wallImages(lang);
   const root = useRef<HTMLElement>(null);
+  const fade = useRef<HTMLDivElement>(null);
+  const world = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = root.current;
-    if (!el) return;
+    const sc = fade.current;
+    const wo = world.current;
+    if (!el || !sc || !wo) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let raf = 0;
     const update = () => {
       raf = 0;
       const p = Math.min(1, Math.max(0, window.scrollY / (el.offsetHeight * 0.85)));
-      el.style.setProperty("--p", p.toFixed(3));
+      // Written straight onto the two layers (not a custom property on the section), so scrolling
+      // does not restyle the text and the hundreds of tiles every frame.
+      const r = window.innerWidth <= 767 ? 420 : window.innerWidth * 0.625;
+      // Fade by covering the walls with a page-coloured sheet. Fading the 3D scene itself with
+      // opacity makes the browser render all its layers into one offscreen surface every frame.
+      sc.style.opacity = String(Math.min(1, p * 1.1));
+      el.classList.toggle("wall-paused", p >= 0.91);
+      wo.style.transform = `translateZ(${(r * p * 0.5).toFixed(1)}px)`;
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -129,8 +140,8 @@ export default function HeroWall({
       ref={root}
       className="hero-wall relative w-full min-h-[100dvh] overflow-hidden border-b border-line bg-bg flex items-center justify-center"
     >
-      <div className="wall-scene absolute inset-0 pointer-events-none select-none max-md:opacity-80">
-        <div className="wall-world">
+      <div className="wall-scene absolute inset-0 pointer-events-none select-none">
+        <div ref={world} className="wall-world">
           {LEFT.map((c) => (
             <Column key={c.a} images={images} {...c} />
           ))}
@@ -140,6 +151,7 @@ export default function HeroWall({
         </div>
       </div>
       <div className="wall-blend absolute inset-0 pointer-events-none" />
+      <div ref={fade} className="absolute inset-0 bg-bg pointer-events-none opacity-0" aria-hidden />
       <p className="absolute bottom-4 left-1/2 z-10 w-[min(92%,520px)] -translate-x-1/2 text-center text-xs text-fg-3">{t.wallNote}</p>
 
       <div className="relative z-10 flex flex-col items-center text-center px-6 pt-24 pb-16 md:max-w-[46vw]">
